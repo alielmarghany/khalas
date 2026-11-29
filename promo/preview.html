@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Khalas Promo Preview</title>
+<style>
+:root{--bg:#070a22;--panel:#10153a;--line:rgba(255,255,255,.12);--text:#e9ecff;--muted:#9aa3d0;--accent:#F5C842}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:14px/1.5 ui-sans-serif,system-ui,sans-serif;height:100vh;display:grid;grid-template-rows:1fr auto;overflow:hidden}
+#view{position:relative;display:grid;place-items:center;min-height:0;padding:16px}
+#wrap{position:relative;overflow:hidden;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+iframe{position:absolute;left:0;top:0;width:1080px;height:1920px;border:0;transform-origin:0 0;pointer-events:none}
+#safe{position:absolute;inset:0;pointer-events:none;display:none}
+#safe i{position:absolute;background:rgba(255,60,60,.18);outline:1px dashed rgba(255,90,90,.8)}
+.bar{background:var(--panel);border-top:1px solid var(--line);padding:12px 16px;display:flex;flex-direction:column;gap:8px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button,label.tg{background:#1b2257;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}
+button:hover{border-color:var(--accent)}
+#time{font:600 14px ui-monospace,monospace;min-width:120px}
+#scrub{flex:1;min-width:200px;accent-color:var(--accent)}
+#marks{position:relative;height:34px;flex:1;margin:0 40px}
+#marks span{position:absolute;top:0;font:11px ui-monospace,monospace;color:var(--muted);transform:translateX(-50%);cursor:pointer;white-space:nowrap}
+#marks span:hover{color:var(--accent)}
+.hint{color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<div id="view"><div id="wrap"><iframe id="f" src="khalas_promo.html"></iframe><div id="safe"><i style="left:0;right:0;top:0;height:10.417%"></i><i style="left:0;right:0;bottom:0;height:17.708%"></i><i style="left:0;top:10.417%;bottom:17.708%;width:5.556%"></i><i style="right:0;top:10.417%;bottom:17.708%;width:5.556%"></i></div></div></div>
+<div class="bar">
+  <div class="row"><button id="play">▶ Play</button><span id="time">0.00 / 46.00</span><input id="scrub" type="range" min="0" max="46" step="0.0333" value="0">
+    <button id="prev" title="previous frame (←)">‹ frame</button><button id="next" title="next frame (→)">frame ›</button>
+    <label class="tg"><input type="checkbox" id="sa"> safe area</label><label class="tg"><input type="checkbox" id="snd" checked> sound</label></div>
+  <div class="row"><div id="marks"></div></div>
+  <div class="hint">Space = play/pause · ←/→ = one frame · Shift+←/→ = 1 s · Scrubbing renders the exact frame the MP4 uses. Sound plays audio/mix.wav (run build.sh first).</div>
+</div>
+<audio id="au" src="audio/mix.wav" preload="auto"></audio>
+<script>
+const f = document.getElementById('f'), wrap = document.getElementById('wrap'), scrub = document.getElementById('scrub'), time = document.getElementById('time'), au = document.getElementById('au');
+let DUR = 46, FPS = 30, t = 0, playing = false, t0 = 0, p0 = 0;
+const fit = () => { const v = document.getElementById('view'), s = Math.min((v.clientWidth - 32) / 1080, (v.clientHeight - 32) / 1920); wrap.style.width = 1080 * s + 'px'; wrap.style.height = 1920 * s + 'px'; f.style.transform = `scale(${s})`; };
+addEventListener('resize', fit); fit();
+const seek = v => { t = Math.max(0, Math.min(DUR, v)); scrub.value = t; time.textContent = `${t.toFixed(2)} / ${DUR.toFixed(2)}  f${Math.round(t * FPS)}`; f.contentWindow.postMessage({ type: 'seek', t }, '*'); };
+const play = on => { playing = on; document.getElementById('play').textContent = on ? '❚❚ Pause' : '▶ Play';
+  if (on) { if (t >= DUR - 0.01) seek(0); t0 = performance.now(); p0 = t; if (document.getElementById('snd').checked) { try { au.currentTime = t; au.play().catch(() => {}); } catch (e) {} } requestAnimationFrame(loop); } else au.pause(); };
+function loop(now) { if (!playing) return; const v = p0 + (now - t0) / 1000; if (v >= DUR) { seek(DUR); play(false); return; } seek(v); requestAnimationFrame(loop); }
+addEventListener('message', e => { if (e.data && e.data.type === 'ready') { DUR = e.data.duration; scrub.max = DUR; buildMarks(); seek(t); } });
+function buildMarks() { const m = document.getElementById('marks'); m.innerHTML = '';
+  const sc = [['S1 hook', 0], ['S2 orders', 2], ['S3 customers', 5], ['S4 tool', 9], ['S5 founding', 11], ['S6', 14], ['S7 steps', 15], ['S8 turn', 27], ['S9 handoff', 29], ['S10 no more', 35], ['S11 CTA', 38], ['S12 save', 42]];
+  sc.forEach(([n, s], i) => { const e = document.createElement('span'); e.textContent = n; e.style.left = (s / DUR * 100) + '%'; e.style.top = (i % 2 ? 16 : 0) + 'px'; e.onclick = () => { play(false); seek(s + 0.01); }; m.appendChild(e); }); }
+scrub.oninput = () => { play(false); seek(+scrub.value); };
+document.getElementById('play').onclick = () => play(!playing);
+document.getElementById('prev').onclick = () => { play(false); seek(Math.round(t * FPS - 1) / FPS); };
+document.getElementById('next').onclick = () => { play(false); seek(Math.round(t * FPS + 1) / FPS); };
+document.getElementById('sa').onchange = e => document.getElementById('safe').style.display = e.target.checked ? 'block' : 'none';
+addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); play(!playing); } if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); play(false); const d = (e.key === 'ArrowLeft' ? -1 : 1) * (e.shiftKey ? FPS : 1); seek(Math.round(t * FPS + d) / FPS); } });
+</script>
+</body>
+</html>
