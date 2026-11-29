@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>khalas | Orders, done.</title>
 <script>try{if(localStorage.getItem("khalas-lang")==="ar"){document.documentElement.lang="ar";document.documentElement.dir="rtl";}}catch(e){}</script>
-<meta name="description" content="khalas turns WhatsApp chats into organised orders with AI and replies to your customers for you. For Egypt's online sellers.">
+<meta name="description" content="khalas turns WhatsApp and Instagram chats into organised orders with AI and replies to your customers for you. For Egypt's online sellers.">
 <meta name="theme-color" content="#0A0E1F">
 <meta property="og:title" content="khalas | خلّص">
-<meta property="og:description" content="Orders, done. AI that turns WhatsApp chats into organised orders for Egyptian online sellers.">
+<meta property="og:description" content="Orders, done. AI that turns WhatsApp and Instagram chats into organised orders for Egyptian online sellers.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='46' rx='14' fill='%232340FF'/%3E%3Cpath d='M12 46 L10 62 L28 50 Z' fill='%232340FF'/%3E%3Cpath d='M19 28 L29 38 L46 18' fill='none' stroke='%23FFC933' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -133,6 +133,31 @@ html[lang="ar"] .hero h1{line-height:1.35}
 .chatbar .av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#5468FF,#2340FF);display:grid;place-items:center;font-weight:700;font-size:15px}
 .chatbar b{display:block;font-size:15px;line-height:1.3}
 .chatbar small{font-size:12px;color:#7EE2A8}
+.demo[data-src="ig"] .chatbar small{color:#F7A8CF}
+.demo[data-src="ig"] .chatbar .av{background:linear-gradient(135deg,#FA7E1E,#D62976 55%,#4F5BD5)}
+.chatbar .src{margin-inline-start:auto;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#D5DAF2;background:rgba(255,255,255,.06);border:1px solid var(--line-dark);padding:4px 10px 4px 5px;border-radius:999px;white-space:nowrap;font-family:var(--en)}
+html[dir="rtl"] .chatbar .src{padding:4px 5px 4px 10px}
+.src-swap{animation:pop .4s ease both}
+/* Platform chips under the hero CTAs */
+.platforms{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px;font-size:14px;color:var(--muted-on-dark)}
+.plat{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line-dark);color:#fff;font-weight:600;transition:background .2s,transform .2s}
+html[dir="rtl"] .plat{padding:6px 6px 6px 14px}
+.plat:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
+/* Connect band in Features */
+.connect{display:grid;grid-template-columns:auto 1fr;gap:28px 40px;align-items:center;border:1px solid rgba(154,169,255,.3);border-radius:24px;padding:28px 32px;margin-bottom:18px;
+  background:radial-gradient(70% 120% at 0% 50%,rgba(35,64,255,.35),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02))}
+html[dir="rtl"] .connect{background:radial-gradient(70% 120% at 100% 50%,rgba(35,64,255,.35),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02))}
+.connect-apps{display:flex;align-items:center;gap:12px}
+.app-tile{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid var(--line-dark);box-shadow:0 14px 30px -14px rgba(0,0,0,.6)}
+.app-tile.kh{background:#fff}
+.connect .plus{font-family:var(--display);font-weight:800;font-size:22px;color:var(--muted-on-dark)}
+.connect .flow{color:#9AA9FF;display:grid;place-items:center}
+html[dir="rtl"] .connect .flow svg{transform:scaleX(-1)}
+.connect h3{font-size:clamp(22px,2.6vw,30px);margin-bottom:6px}
+.connect p{color:var(--muted-on-dark);max-width:58ch}
+.order-top .osrc{display:inline-block;vertical-align:-3px;margin-inline-end:6px}
+.order-top b{white-space:nowrap}
+@media (max-width:420px){.order-top b{font-size:14.5px}.order-top .ai-chip{font-size:11px;padding:3px 8px}}
 .thread{display:grid;gap:10px;min-height:150px;align-content:start}
 .bubble{max-width:88%;padding:10px 14px;border-radius:16px;font-size:15.5px;line-height:1.75;font-family:var(--ar)}
 html[lang="en"] .bubble{font-family:var(--en);line-height:1.55}
@@ -305,6 +330,7 @@ html[dir="rtl"] .modal-head{padding:16px 22px 16px 18px}
   .demo{max-width:560px;margin-inline:auto;width:100%}
   .steps{grid-template-columns:repeat(2,1fr)}
   .plans{grid-template-columns:repeat(2,1fr)}
+  .platforms{justify-content:center}
   .about .wrap{grid-template-columns:1fr;gap:40px}
   .about .sticky{position:static}
 }
@@ -330,6 +356,9 @@ html[dir="rtl"] .modal-head{padding:16px 22px 16px 18px}
   .steps,.feats,.plans{grid-template-columns:1fr}
   .fields{grid-template-columns:1fr 1fr}
   .feat{padding:24px}
+  .connect{grid-template-columns:1fr;padding:24px;text-align:start}
+  .app-tile{width:52px;height:52px;border-radius:16px}
+  .app-tile svg{width:30px;height:30px}
   .sec-head{margin-bottom:40px}
   .demo{padding:16px;border-radius:24px}
   .hero-ctas .btn{width:100%}
@@ -364,6 +393,9 @@ html[dir="rtl"] .modal-head{padding:16px 22px 16px 18px}
     <path d="M19 28 L29 38 L46 18" fill="none" stroke="#FFC933" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
   </symbol>
   <symbol id="tick" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".3" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient>
+  <symbol id="wa" viewBox="0 0 24 24"><rect width="24" height="24" rx="7" fill="#25D366"/><path d="M12 5.2a6.8 6.8 0 0 0-5.9 10.2L5.3 18.8l3.5-.9A6.8 6.8 0 1 0 12 5.2z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.6 9.3c.2-.4.4-.4.6-.4h.4c.1 0 .3 0 .4.3l.6 1.3c0 .2 0 .3-.1.4l-.4.5c-.1.1-.1.2 0 .4.5.8 1.1 1.4 1.9 1.8.2.1.3.1.4 0l.5-.6c.1-.1.3-.2.4-.1l1.3.6c.2.1.3.2.3.3 0 .3-.1.9-.5 1.2-.4.3-1 .5-1.6.3-1.6-.5-3.1-1.8-3.9-3.3-.4-.8-.5-1.6-.2-2.1z" fill="#fff"/></symbol>
+  <symbol id="ig" viewBox="0 0 24 24"><rect width="24" height="24" rx="7" fill="url(#igg)"/><rect x="5.5" y="5.5" width="13" height="13" rx="4" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="15.9" cy="8.1" r=".95" fill="#fff"/></symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
@@ -399,10 +431,15 @@ html[dir="rtl"] .modal-head{padding:16px 22px 16px 18px}
     <div class="copy-col">
       <div class="eyebrow rv"><span class="dot"></span><span data-i18n="hero.eyebrow">قريب لأونلاين سيلرز مصر</span></div>
       <h1 class="rv" style="--d:.05s"><span class="accent" data-i18n="hero.h1">الأوردر يخلص نفسه.</span></h1>
-      <p class="lead rv" style="--d:.12s" data-i18n="hero.lead">خلّص بيحوّل شات واتساب لأوردرات منظمة بالـ AI، وبيرد على عملائك بالنيابة عنك. انت ركّز في البيزنس، والأوردرات علينا.</p>
+      <p class="lead rv" style="--d:.12s" data-i18n="hero.lead">خلّص بيحوّل شات واتساب وإنستجرام لأوردرات منظمة بالـ AI، وبيرد على عملائك بالنيابة عنك. انت ركّز في البيزنس، والأوردرات علينا.</p>
       <div class="hero-ctas rv" style="--d:.18s">
         <button class="btn btn-primary" type="button" data-open-waitlist><span data-i18n="hero.cta">احجز مكانك بـ 99 جنيه</span><svg class="arrow" width="18" height="18" aria-hidden="true"><use href="#arrow"/></svg></button>
         <a class="btn btn-ghost" href="#process" data-i18n="hero.cta2">شوف بيشتغل إزاي</a>
+      </div>
+      <div class="platforms rv" style="--d:.21s">
+        <span data-i18n="hero.works">شغال على</span>
+        <span class="plat"><svg width="24" height="24" aria-hidden="true"><use href="#wa"/></svg><span data-i18n="plat.wa">واتساب</span></span>
+        <span class="plat"><svg width="24" height="24" aria-hidden="true"><use href="#ig"/></svg><span data-i18n="plat.ig">إنستجرام</span></span>
       </div>
       <p class="hero-note rv" style="--d:.24s"><span data-i18n="hero.note1">400 مكان للمؤسسين بس.</span> <b><span data-seat-left>400</span> <span data-i18n="hero.note2">متبقي</span></b></p>
     </div>
@@ -410,13 +447,14 @@ html[dir="rtl"] .modal-head{padding:16px 22px 16px 18px}
     <div class="demo rv" style="--d:.1s" aria-label="Live demo" role="img" id="demo">
       <span class="demo-tag">✦ <span data-i18n="demo.tag">خلّص AI</span></span>
       <div class="chatbar">
-        <div class="av" aria-hidden="true" data-i18n="demo.initial">م</div>
-        <div><b data-i18n="demo.name">منة · عميلة</b><small data-i18n="demo.online">أونلاين على واتساب</small></div>
+        <div class="av" aria-hidden="true" id="demoAv">M</div>
+        <div><b id="demoName">Menna · customer</b><small id="demoOnline">online on WhatsApp</small></div>
+        <span class="src" id="demoSrc"><svg width="20" height="20" aria-hidden="true"><use id="demoSrcIco" href="#wa"/></svg><span id="demoSrcTxt">WhatsApp</span></span>
       </div>
       <div class="thread" id="thread"></div>
       <div class="order" id="order">
         <div class="order-top">
-          <b><span data-i18n="demo.neworder">أوردر جديد</span> <span class="num">#KHL-1043</span></b>
+          <b><svg class="osrc" width="18" height="18" aria-hidden="true"><use id="demoOsrc" href="#wa"/></svg><span data-i18n="demo.neworder">أوردر جديد</span> <span class="num" id="demoNum">#KHL-1043</span></b>
           <span class="ai-chip">✦ <span data-i18n="demo.tag">خلّص AI</span></span>
         </div>
         <div class="fields" id="fields"></div>
@@ -431,10 +469,10 @@ html[dir="rtl"] .modal-head{padding:16px 22px 16px 18px}
     <div class="sec-head">
       <span class="kicker rv" data-i18n="proc.kicker">إزاي بيشتغل</span>
       <h2 class="rv" data-i18n="proc.h">من رسالة لأوردر جاهز للشحن، في 4 خطوات.</h2>
-      <p class="rv" data-i18n="proc.p">انت مش محتاج تغيّر طريقة شغلك. العميل بيكلمك على واتساب زي ما هو، وخلّص بيعمل الباقي.</p>
+      <p class="rv" data-i18n="proc.p">انت مش محتاج تغيّر طريقة شغلك. العميل بيكلمك على واتساب أو إنستجرام زي ما هو، وخلّص بيعمل الباقي.</p>
     </div>
     <ol class="steps" style="list-style:none;padding:0">
-      <li class="step rv"><div class="n">01</div><h3 data-i18n="s1.h">العميل بيبعت رسالة</h3><p data-i18n="s1.p">بالعربي، بالفرانكو، على كذا رسالة. زي ما بيكتب بالظبط.</p></li>
+      <li class="step rv"><div class="n">01</div><h3 data-i18n="s1.h">العميل بيبعت رسالة</h3><p data-i18n="s1.p">على واتساب أو في دايركت إنستجرام، بالعربي أو بالفرانكو. زي ما بيكتب بالظبط.</p></li>
       <li class="step rv" style="--d:.08s"><div class="n">02</div><h3 data-i18n="s2.h">الشات بيسأل عن الناقص</h3><p data-i18n="s2.p">العنوان ناقص؟ المقاس مش واضح؟ خلّص بيسأل العميل لوحده.</p></li>
       <li class="step rv" style="--d:.16s"><div class="n">03</div><h3 data-i18n="s3.h">الـ AI بيبني الأوردر</h3><p data-i18n="s3.p">المنتج، الكمية، اللون، العنوان والإجمالي. كله في كارت واحد منظم.</p></li>
       <li class="step rv" style="--d:.24s"><div class="n">04</div><h3 data-i18n="s4.h">الدفع والشحن</h3><p data-i18n="s4.p">الأوردر بيتنقل لمرحلة الدفع والشحن، وانت بتتابع من الداشبورد.</p></li>
@@ -448,7 +486,20 @@ html[dir="rtl"] .modal-head{padding:16px 22px 16px 18px}
     <div class="sec-head">
       <span class="kicker rv" data-i18n="feat.kicker">المميزات</span>
       <h2 class="rv" data-i18n="feat.h">كل اللي بيضيّع وقتك في الشات، خلّص بيعمله.</h2>
-      <p class="rv" data-i18n="feat.p">مبني مخصوص لطريقة البيع في مصر: واتساب، كاش عند الاستلام، وعملاء بيكتبوا على راحتهم.</p>
+      <p class="rv" data-i18n="feat.p">مبني مخصوص لطريقة البيع في مصر: واتساب وإنستجرام، كاش عند الاستلام، وعملاء بيكتبوا على راحتهم.</p>
+    </div>
+    <div class="connect rv">
+      <div class="connect-apps" aria-hidden="true">
+        <span class="app-tile"><svg width="36" height="36"><use href="#wa"/></svg></span>
+        <span class="plus">+</span>
+        <span class="app-tile"><svg width="36" height="36"><use href="#ig"/></svg></span>
+        <span class="flow"><svg width="26" height="26"><use href="#arrow"/></svg></span>
+        <span class="app-tile kh"><svg width="38" height="38"><use href="#mark"/></svg></span>
+      </div>
+      <div>
+        <h3 data-i18n="con.h">منصتين، داشبورد واحد.</h3>
+        <p data-i18n="con.p">اربط رقم واتساب البيزنس وحساب إنستجرام. خلّص بيقرا الشات والدايركت، وكل الأوردرات بتيجي في مكان واحد.</p>
+      </div>
     </div>
     <div class="feats">
       <article class="feat rv">
@@ -459,8 +510,8 @@ html[dir="rtl"] .modal-head{padding:16px 22px 16px 18px}
       </article>
       <article class="feat rv" style="--d:.08s">
         <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 12l2 2 4-4"/></svg></div>
-        <h3 data-i18n="f2.h">بيرد على عملائك على واتساب</h3>
-        <p data-i18n="f2.p">بيرد بأسلوبك وباللهجة المصرية، على الأسعار والمقاسات والشحن. حتى وانت نايم.</p>
+        <h3 data-i18n="f2.h">بيرد على عملائك على واتساب وإنستجرام</h3>
+        <p data-i18n="f2.p">بيرد على الشات والدايركت بأسلوبك وباللهجة المصرية، على الأسعار والمقاسات والشحن. حتى وانت نايم.</p>
       </article>
       <article class="feat rv">
         <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg></div>
@@ -469,8 +520,8 @@ html[dir="rtl"] .modal-head{padding:16px 22px 16px 18px}
       </article>
       <article class="feat rv" style="--d:.08s">
         <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg></div>
-        <h3 data-i18n="f4.h">داشبورد لكل الأوردرات</h3>
-        <p data-i18n="f4.p">جديد، مستني دفع، اتشحن، خلص. كل أوردر في مكانه، وكل حاجة واضحة من أول نظرة.</p>
+        <h3 data-i18n="f4.h">داشبورد واحد للمنصتين</h3>
+        <p data-i18n="f4.p">أوردرات واتساب وإنستجرام في مكان واحد: جديد، مستني دفع، اتشحن، خلص. وكل أوردر عليه المنصة اللي جه منها.</p>
       </article>
     </div>
   </div>
@@ -565,7 +616,7 @@ html[dir="rtl"] .modal-head{padding:16px 22px 16px 18px}
         <button class="btn btn-ghost" type="button" id="bookCall" data-i18n="p4.cta">احجز مكالمة</button>
       </div>
     </div>
-    <p class="plans-note rv" data-i18n="price.note">الأسعار شهرية ومن غير عقود. تقدر تغيّر باقتك في أي وقت.</p>
+    <p class="plans-note rv" data-i18n="price.note">واتساب وإنستجرام في كل الباقات. الأسعار شهرية ومن غير عقود. تقدر تغيّر باقتك في أي وقت.</p>
   </div>
 </section>
 
@@ -647,22 +698,24 @@ html[dir="rtl"] .modal-head{padding:16px 22px 16px 18px}
     "nav.how":"How it works","nav.about":"About","nav.features":"Features","nav.pricing":"Pricing","nav.cta":"Reserve your spot","nav.ctaShort":"Reserve",
     "hero.eyebrow":"Coming soon for Egypt's online sellers",
     "hero.h1":"Orders, done.",
-    "hero.lead":"khalas turns WhatsApp chats into organised orders with AI, and replies to your customers for you. You run the business. We'll handle the orders.",
+    "hero.lead":"khalas turns WhatsApp and Instagram chats into organised orders with AI, and replies to your customers for you. You run the business. We'll handle the orders.",
     "hero.cta":"Reserve for 99 EGP","hero.cta2":"See how it works",
+    "hero.works":"Works with","plat.wa":"WhatsApp","plat.ig":"Instagram",
     "hero.note1":"Only 400 founding spots.","hero.note2":"left",
-    "demo.tag":"khalas AI","demo.initial":"M","demo.name":"Menna · customer","demo.online":"online on WhatsApp","demo.neworder":"New order",
+    "demo.tag":"khalas AI","demo.neworder":"New order",
     "proc.kicker":"How it works","proc.h":"From a message to an order ready to ship, in 4 steps.",
-    "proc.p":"You don't change how you work. Customers message you on WhatsApp like they always do, and khalas does the rest.",
-    "s1.h":"The customer sends a message","s1.p":"In Arabic, in Franco, across several messages. Exactly how they type.",
+    "proc.p":"You don't change how you work. Customers message you on WhatsApp or Instagram like they always do, and khalas does the rest.",
+    "s1.h":"The customer sends a message","s1.p":"On WhatsApp or in an Instagram DM, in Arabic or Franco. Exactly how they type.",
     "s2.h":"The chat asks for what's missing","s2.p":"No address? Size unclear? khalas asks the customer on its own.",
     "s3.h":"The AI builds the order","s3.p":"Product, quantity, colour, address and total. All in one tidy card.",
     "s4.h":"Payment and shipping","s4.p":"The order moves on to payment and shipping, and you follow it from the dashboard.",
     "feat.kicker":"Features","feat.h":"Everything that eats your time in the chat, khalas does.",
-    "feat.p":"Built for how Egypt sells: WhatsApp, cash on delivery, and customers who type however they like.",
+    "feat.p":"Built for how Egypt sells: WhatsApp and Instagram, cash on delivery, and customers who type however they like.",
+    "con.h":"Two platforms, one dashboard.","con.p":"Connect your WhatsApp Business number and your Instagram account. khalas reads chats and DMs, and every order lands in one place.",
     "f1.h":"Pulls the order out of any chat","f1.p":"Broken-up messages, Arabic, Franco and emoji. The AI reads it and builds a complete order without you typing a thing.",
-    "f2.h":"Replies to your customers on WhatsApp","f2.p":"Answers on prices, sizes and shipping in your tone and in Egyptian Arabic. Even while you sleep.",
+    "f2.h":"Replies to customers on WhatsApp and Instagram","f2.p":"Answers chats and DMs on prices, sizes and shipping, in your tone and in Egyptian Arabic. Even while you sleep.",
     "f3.h":"Follows up on missing details","f3.p":"Missing address, size or phone number? It asks the customer before the order is saved. No order slips through.",
-    "f4.h":"A dashboard for every order","f4.p":"New, awaiting payment, shipped, done. Every order in its place, clear at a glance.",
+    "f4.h":"One dashboard for both platforms","f4.p":"WhatsApp and Instagram orders in one place: new, awaiting payment, shipped, done. Each order shows the platform it came from.",
     "about.kicker":"About","about.h":"Built from inside the Egyptian market.",
     "about.p":"khalas is part of Elmarghany Enterprises. It exists because of a problem we saw every day with the brands we work with.",
     "about.fname":"Ali Elmarghany","about.frole":"Founder · owner of a social media marketing agency",
@@ -679,7 +732,7 @@ html[dir="rtl"] .modal-head{padding:16px 22px 16px 18px}
     "p2.o":"400 orders a month","p2.per":"About 2.5 EGP per order",
     "p3.o":"1,000 orders a month","p3.per":"Under 2 EGP per order",
     "p4.o":"More than 1,000 orders","p4.price":"Custom","p4.per":"For multiple brands or large teams","p4.cta":"Book a call",
-    "price.note":"Monthly, no contracts. Change your plan any time.",
+    "price.note":"WhatsApp and Instagram on every plan. Monthly, no contracts. Change your plan any time.",
     "seats.kicker":"Founding spots","seats.h":"Spots are running out.",
     "seats.p":"Only 400 spots for founding sellers. Every reserved spot is counted here as it happens.",
     "seats.of":"of 400 reserved","seats.left":"spots left",
@@ -690,20 +743,48 @@ html[dir="rtl"] .modal-head{padding:16px 22px 16px 18px}
   var AR = {};
   $$("[data-i18n]").forEach(function(el){ var k=el.getAttribute("data-i18n"); if(!(k in AR)) AR[k]=el.textContent; });
 
+  // The demo alternates: a WhatsApp chat, then an Instagram DM, then back.
   var DEMO = {
-    ar:{
+    ar:[{
+      src:"wa", srcTxt:"WhatsApp", av:"م", name:"منة · عميلة", online:"أونلاين على واتساب", num:"#KHL-1043",
       msg:"عايزة 2 تيشيرت قطن أسود مقاس L 🙏 التوصيل المعادي شارع 9 عمارة 4، اسمي منة وهدفع كاش",
       reply:"تمام يا منة ✓ أوردرك اتسجل، الإجمالي 700 جنيه شامل الشحن. هيوصلك خلال يومين",
       fields:[["المنتج","تيشيرت قطن"],["الكمية","2"],["اللون","أسود · L"],["العميل","منة"],["العنوان","المعادي، شارع 9، عمارة 4",1],["الإجمالي","700 ج.م"],["الدفع","كاش عند الاستلام"],["الحالة",null]],
       done:"خلص", time:"10:42 م"
-    },
-    en:{
+    },{
+      src:"ig", srcTxt:"Instagram", av:"س", name:"سلمى · عميلة", online:"دايركت إنستجرام", num:"#KHL-1044",
+      msg:"ezayek 😍 3ayza el shanta el beige wa7da, el 3enwan madinet nasr 3abbas el 3a2ad 12, esmy Salma w hadfa3 instapay",
+      reply:"أهلاً يا سلمى ✓ الشنطة البيج اتسجلتلك، الإجمالي 850 جنيه شامل الشحن. هبعتلك تفاصيل إنستاباي دلوقتي",
+      fields:[["المنتج","شنطة كانفاس"],["الكمية","1"],["اللون","بيج"],["العميل","سلمى"],["العنوان","مدينة نصر، عباس العقاد 12",1],["الإجمالي","850 ج.م"],["الدفع","إنستاباي"],["الحالة",null]],
+      done:"خلص", time:"11:08 م"
+    }],
+    en:[{
+      src:"wa", srcTxt:"WhatsApp", av:"M", name:"Menna · customer", online:"online on WhatsApp", num:"#KHL-1043",
       msg:"I want 2 black cotton t-shirts, size L 🙏 deliver to Maadi, street 9, building 4. I'm Menna, paying cash",
       reply:"Done, Menna ✓ your order is in. Total is 700 EGP including shipping. Arrives within 2 days",
       fields:[["Product","Cotton t-shirt"],["Quantity","2"],["Colour","Black · L"],["Customer","Menna"],["Address","Maadi, street 9, building 4",1],["Total","700 EGP"],["Payment","Cash on delivery"],["Status",null]],
       done:"Done", time:"10:42 PM"
-    }
+    },{
+      src:"ig", srcTxt:"Instagram", av:"S", name:"Salma · customer", online:"Instagram DM", num:"#KHL-1044",
+      msg:"hii 😍 I want the beige bag, just one. Nasr City, Abbas El Akkad 12. I'm Salma, paying by InstaPay",
+      reply:"Hi Salma ✓ the beige bag is yours. Total is 850 EGP including shipping. Sending the InstaPay details now",
+      fields:[["Product","Canvas tote bag"],["Quantity","1"],["Colour","Beige"],["Customer","Salma"],["Address","Nasr City, Abbas El Akkad 12",1],["Total","850 EGP"],["Payment","InstaPay"],["Status",null]],
+      done:"Done", time:"11:08 PM"
+    }]
   };
+  var demoIdx=0;
+  function setScene(D){
+    var demo=$("#demo");
+    demo.setAttribute("data-src",D.src);
+    $("#demoAv").textContent=D.av;
+    $("#demoName").textContent=D.name;
+    $("#demoOnline").textContent=D.online;
+    $("#demoSrcIco").setAttribute("href","#"+D.src);
+    $("#demoOsrc").setAttribute("href","#"+D.src);
+    $("#demoSrcTxt").textContent=D.srcTxt;
+    $("#demoNum").textContent=D.num;
+    var s=$("#demoSrc"); s.classList.remove("src-swap"); void s.offsetWidth; s.classList.add("src-swap");
+  }
   var SEAT_TXT = { ar:{bar:"مكان محجوز من 400"}, en:{bar:"spots reserved of 400"} };
 
   var lang = "en";
@@ -722,7 +803,7 @@ html[dir="rtl"] .modal-head{padding:16px 22px 16px 18px}
     });
     $("#burger").setAttribute("aria-label", l==="ar" ? "القائمة" : "Menu");
     $("#wlClose").setAttribute("aria-label", l==="ar" ? "اقفل" : "Close");
-    $("#demo").setAttribute("aria-label", l==="ar" ? "ديمو: رسالة واتساب بتتحول لأوردر" : "Demo: a WhatsApp message becoming an order");
+    $("#demo").setAttribute("aria-label", l==="ar" ? "ديمو: رسالة واتساب أو إنستجرام بتتحول لأوردر" : "Demo: a WhatsApp or Instagram message becoming an order");
     try{ localStorage.setItem("khalas-lang",l); }catch(e){}
     renderSeats(false);
     startDemo();
@@ -754,22 +835,24 @@ html[dir="rtl"] .modal-head{padding:16px 22px 16px 18px}
     return $$(".field",f);
   }
   function renderFinal(D){
+    setScene(D);
     var th=$("#thread"); th.innerHTML="";
-    var b=document.createElement("div"); b.className="bubble in"; b.textContent=D.msg; th.appendChild(b);
-    var r=document.createElement("div"); r.className="bubble out"; r.textContent=D.reply; th.appendChild(r);
+    var b=document.createElement("div"); b.className="bubble in"; b.dir="auto"; b.textContent=D.msg; th.appendChild(b);
+    var r=document.createElement("div"); r.className="bubble out"; r.dir="auto"; r.textContent=D.reply; th.appendChild(r);
     var els=buildFields(D);
     els.forEach(function(el,i){ var v=D.fields[i][1]; var em=$("em",el); if(v===null) em.innerHTML=pillHTML(D.done,false); else em.textContent=v; el.classList.add("filled"); });
     $("#order").style.setProperty("--p",1);
   }
   function startDemo(){
-    var tok=++demoToken, D=DEMO[lang];
+    var tok=++demoToken, D=DEMO[lang][demoIdx];
     if(reduce){ renderFinal(D); return; }
     run().catch(function(){});
     function run(){
       var th=$("#thread"), order=$("#order");
+      setScene(D);
       th.innerHTML=""; order.style.setProperty("--p",0);
       var els=buildFields(D);
-      var b=document.createElement("div"); b.className="bubble in";
+      var b=document.createElement("div"); b.className="bubble in"; b.dir="auto";
       var t=document.createElement("span"); var c=document.createElement("span"); c.className="caret";
       b.appendChild(t); b.appendChild(c); th.appendChild(b);
       var chars=Array.from(D.msg), i=0;
@@ -796,9 +879,11 @@ html[dir="rtl"] .modal-head{padding:16px 22px 16px 18px}
         var ty=document.createElement("div"); ty.className="typing"; ty.innerHTML="<i></i><i></i><i></i>"; th.appendChild(ty);
         return wait(1100,tok).then(function(){
           ty.remove();
-          var r=document.createElement("div"); r.className="bubble out"; r.textContent=D.reply; th.appendChild(r);
+          var r=document.createElement("div"); r.className="bubble out"; r.dir="auto"; r.textContent=D.reply; th.appendChild(r);
         });
-      }).then(function(){ return wait(5200,tok); }).then(function(){ if(tok===demoToken) startDemo(); });
+      }).then(function(){ return wait(4600,tok); }).then(function(){
+        if(tok===demoToken){ demoIdx=(demoIdx+1)%DEMO[lang].length; startDemo(); }
+      });
     }
   }
 
