@@ -247,15 +247,42 @@ def write(path, x):
     with wave.open(path, 'wb') as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(d.tobytes())
 
+def read_wav(path):
+    with wave.open(path) as w:
+        x = np.frombuffer(w.readframes(w.getnframes()), dtype='<i2').astype(np.float64) / 32767
+        x = x.reshape(-1, w.getnchannels())
+    out = np.zeros((N, 2)); n = min(N, len(x)); out[:n] = x[:n] if x.shape[1] == 2 else np.repeat(x[:n], 2, 1)
+    return out
+
+def duck_env(vo, depth_db, attack=0.04, release=0.35):
+    """sidechain gain curve: drops by depth_db while the voice is speaking"""
+    hop = 441; e = np.sqrt(np.mean(vo[:len(vo) // hop * hop].mean(1).reshape(-1, hop) ** 2, 1))
+    on = (e > 0.02).astype(float); g = np.zeros_like(on); a, r = hop / SR / attack, hop / SR / release
+    for k in range(len(on)):
+        prev = g[k - 1] if k else 0.0
+        g[k] = prev + (on[k] - prev) * (a if on[k] > prev else r)
+    # look-ahead so the music is already down when the first syllable hits
+    g = np.maximum(g, np.concatenate([g[6:], np.zeros(6)]))
+    g = np.interp(np.arange(N) / hop, np.arange(len(g)), g)
+    return 10 ** (depth_db * np.clip(g, 0, 1) / 20)
+
 if __name__ == '__main__':
     cues = json.load(open(os.path.join(BUILD, 'cues.json')))
+    cfg = json.loads(__import__('subprocess').check_output(['node', os.path.join(HERE, 'read_config.js')]))
     m = music(); s = sfx(cues)
-    s_peak = np.abs(s).max() + 1e-9
-    mix = m * 10 ** (MUSIC_DB / 20) + s / s_peak * 0.7
+    s_peak = np.abs(s).max() + 1e-9; s = s / s_peak
+    vo_path = os.path.join(AUD, 'vo.wav')
+    vo = read_wav(vo_path) if os.path.exists(vo_path) else np.zeros((N, 2))
+    has_vo = np.abs(vo).max() > 1e-3
+    if has_vo:
+        vo = vo / (np.abs(vo).max() + 1e-9)
+        m = m * duck_env(vo, cfg['voiceover'].get('duckMusicDb', -9))[:, None]
+        s = s * duck_env(vo, -3)[:, None]
+    mix = m * 10 ** (MUSIC_DB / 20) + s * (0.5 if has_vo else 0.7) + vo * 0.95
     mix = np.tanh(mix * 1.1) / np.tanh(1.1)          # gentle glue / soft clip
     mix *= 0.89 / (np.abs(mix).max() + 1e-9)          # ≈ -1 dBFS peak
     write(os.path.join(AUD, 'music.wav'), m * 0.7)
-    write(os.path.join(AUD, 'sfx.wav'), s / s_peak * 0.89)
-    write(os.path.join(AUD, 'vo.wav'), np.zeros((N, 2)))
+    write(os.path.join(AUD, 'sfx.wav'), s * 0.89)
+    if not os.path.exists(vo_path): write(vo_path, np.zeros((N, 2)))
     write(os.path.join(AUD, 'mix.wav'), mix)
-    print(f'audio: {len(cues)} cues, bpm {BPM}, downbeat offset {BAR0:.3f}s → audio/mix.wav, music.wav, sfx.wav, vo.wav')
+    print(f'audio: {len(cues)} cues, bpm {BPM}, voiceover {"ON (ducked)" if has_vo else "off"} → audio/mix.wav, music.wav, sfx.wav')
