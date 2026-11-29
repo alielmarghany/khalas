@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>Khalas Reel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <div class="glow" id="glowG"></div>
+  <div class="glow" id="glowB"></div>
+
+  <!-- ===== PHONE ===== -->
+  <div id="phone">
+    <div id="screen">
+      <div id="status">
+        <span class="time">02:07</span>
+        <span class="right">
+          <svg width="44" height="30" viewBox="0 0 44 30"><rect x="0" y="20" width="7" height="10" rx="2" fill="#E9EDEF"/><rect x="11" y="14" width="7" height="16" rx="2" fill="#E9EDEF"/><rect x="22" y="8" width="7" height="22" rx="2" fill="#E9EDEF" opacity=".35"/><rect x="33" y="2" width="7" height="28" rx="2" fill="#E9EDEF" opacity=".35"/></svg>
+          <span class="batt-pct">14%</span>
+          <span class="batt"><span class="lvl"></span></span>
+        </span>
+      </div>
+      <div id="header">
+        <svg class="back" width="40" height="40" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke="#E9EDEF" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="avatar">ل</div>
+        <div class="who">
+          <div class="name">أم ليلى</div>
+          <div class="sub" id="sub">بتكتب…</div>
+        </div>
+        <div class="icons">
+          <svg width="46" height="46" viewBox="0 0 24 24"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h9A1.5 1.5 0 0 1 15 7.5v9a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 3 16.5zM15 10l5-3v10l-5-3z" fill="none" stroke="#E9EDEF" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <svg width="40" height="40" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="none" stroke="#E9EDEF" stroke-width="1.8"/></svg>
+        </div>
+      </div>
+      <div id="chat">
+        <div id="col">
+          <div class="datechip">امبارح</div>
+          <div class="bub out">تمام يا فندم، الصور اتبعتت ❤️<span class="meta">11:42 م <span class="ticks">✓✓</span></span></div>
+          <div class="datechip">النهارده</div>
+          <div class="bub in typing" id="typing"><i></i><i></i><i></i></div>
+          <div class="bub in" id="msg"><div id="scan"></div><span id="words"></span><span class="meta">2:07 ص</span></div>
+        </div>
+      </div>
+      <div id="inputbar">
+        <div class="pill"><span class="dot"></span><span class="bar"></span></div>
+        <div class="mic"><svg width="44" height="44" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="#0B141A"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="#0B141A" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== HOOK ===== -->
+  <div id="hook"><div class="l1">عميلك بعتلك كده</div><div class="l2">الساعة <span class="y">2 بالليل</span> 😭</div></div>
+
+  <!-- ===== SLOT / CHIPS ===== -->
+  <div id="slot"><img src="../assets/logo-ar.png" alt=""></div>
+  <div id="fx"></div>
+
+  <!-- ===== KHALAS CARD ===== -->
+  <div id="card">
+    <div class="sweep"></div>
+    <div class="chead">
+      <div class="brand"><img src="../assets/logo-ar.png" alt=""><span>أوردر جديد</span></div>
+      <div class="counter">
+        <svg width="42" height="42" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5" fill="none" stroke="#FFC933" stroke-width="2.2"/><path d="M12 13.5V9.5M10 2.8h4M18.2 6.6l1.3-1.3" stroke="#FFC933" stroke-width="2.2" stroke-linecap="round"/><path id="swHand" d="M12 13.5L15 11" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <span>اتفهمت في 1 ثانية</span>
+      </div>
+    </div>
+    <div class="rows">
+      <div class="row"><span class="lab">المنتج</span><span class="val"><span class="sk"></span><span class="tx">موديل امبارح <bdi>×2</bdi></span></span><span class="tick"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></span></div>
+      <div class="row"><span class="lab">الألوان</span><span class="val"><span class="sk"></span><span class="tx"><i class="sw black"></i>أسود + <i class="sw beige"></i>بيج</span></span><span class="tick"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></span></div>
+      <div class="row"><span class="lab">المقاس</span><span class="val"><span class="sk"></span><span class="tx"><bdi>L</bdi></span></span><span class="tick"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></span></div>
+      <div class="row"><span class="lab">العنوان</span><span class="val"><span class="sk"></span><span class="tx">(من الأوردر السابق)</span></span><span class="tick"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></span></div>
+      <div class="row"><span class="lab">التوصيل</span><span class="val"><span class="sk"></span><span class="tx">بكرة</span></span><span class="tick"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></span></div>
+    </div>
+  </div>
+  <div id="stamp"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#2340FF"/><circle cx="50" cy="50" r="47" fill="none" stroke="#9AA9FF" stroke-width="3"/><path d="M29 51l14 14 29-31" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+  <div id="flash"></div>
+  <div id="dimmer"></div>
+
+  <!-- ===== END ===== -->
+  <div id="end">
+    <div class="e1">خلاص.</div>
+    <div class="e2">الأوردر اتسجل.</div>
+    <img class="logo" src="../assets/logo-ar.png" alt="">
+    <div class="e3">ريل واحد، صفر نسخ ولصق</div>
+  </div>
+</div>
+<script src="scene.js"></script>
+</body>
+</html>

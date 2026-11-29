@@ -1,0 +1,40 @@
+{
+  "_doc": "Single source of truth for timing. Seconds. Both scene.js and audio.py convert t -> frame with floor(t*fps + 0.5), and audio events start at frame/fps, so sound and picture cannot drift.",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "duration": 9.0,
+  "sampleRate": 48000,
+
+  "hookIn": 0.0,
+  "notif": 0.5,
+  "typeStart": 0.55,
+  "wordStep": 0.04,
+  "words": [
+    {"t": "ازيك"}, {"t": "يا"}, {"t": "فندم", "p": "،"}, {"t": "عايزة"}, {"t": "2"},
+    {"t": "من"}, {"t": "اللي"}, {"t": "بعتيهولي"}, {"t": "امبارح"}, {"t": "بس"},
+    {"t": "واحد"}, {"t": "اسود", "hl": 0}, {"t": "وواحد"}, {"t": "بيج", "p": "،", "hl": 1},
+    {"t": "ومقاس"}, {"t": "L", "p": "،", "hl": 2}, {"t": "والعنوان"},
+    {"t": "نفس", "hl": 3}, {"t": "المرة", "hl": 3}, {"t": "اللي", "hl": 3}, {"t": "فاتت", "p": "،", "hl": 3},
+    {"t": "ابعتوه"}, {"t": "بكرة", "hl": 4}, {"t": "بقى"}, {"t": "عشان"}, {"t": "ضروري"}, {"t": "🙏"}
+  ],
+
+  "scanStart": 2.0,
+  "scanEnd": 3.2,
+  "pushIn": 0.06,
+  "highlights": [2.05, 2.27, 2.49, 2.71, 2.93],
+  "chips": ["اسود", "بيج", "L", "نفس المرة اللي فاتت", "بكرة"],
+
+  "whoosh": 3.2,
+  "cardIn": 3.6,
+  "fields": [3.85, 4.10, 4.35, 4.60, 4.85],
+
+  "stamp": 6.0,
+  "dim": 7.0,
+  "end1": 7.0,
+  "end2": 7.6,
+  "logo": 8.2,
+  "loopBack": 8.73,
+
+  "pad": {"bpm": 70}
+}
