@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>khalas admin</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='46' rx='14' fill='%232340FF'/%3E%3Cpath d='M12 46 L10 62 L28 50 Z' fill='%232340FF'/%3E%3Cpath d='M19 28 L29 38 L46 18' fill='none' stroke='%23FFC933' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cobalt:#2340FF;--cobalt-2:#4A62FF;--ink:#0A0E1F;--paper:#F5F6FA;--mist:#DDE2F5;--tick:#FFC933;--muted:#4A5175;
+  --ok:#0F8A4B;--ok-bg:#E3F6EC;--bad:#C5221F;--bad-bg:#FCE8E6;--wait:#8A5A00;--wait-bg:#FFF4D6;
+  --display:'Bricolage Grotesque',system-ui,sans-serif;--body:'IBM Plex Sans','IBM Plex Sans Arabic',system-ui,sans-serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}*{margin:0}
+html,body{background:var(--paper)}
+body{font-family:var(--body);color:var(--ink);font-size:15px;line-height:1.5;min-height:100vh}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--tick);outline-offset:2px;border-radius:6px}
+.hidden{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:10px 18px;font-weight:600;font-size:14.5px;transition:background .2s,transform .15s;white-space:nowrap}
+.btn-primary{background:var(--cobalt);color:#fff}.btn-primary:hover{background:var(--cobalt-2)}
+.btn-ghost{background:#fff;border:1px solid var(--mist)}.btn-ghost:hover{background:var(--paper)}
+.btn-ok{background:var(--ok);color:#fff}.btn-ok:hover{filter:brightness(1.08)}
+.btn-bad{background:#fff;color:var(--bad);border:1px solid #F3C2BE}.btn-bad:hover{background:var(--bad-bg)}
+.btn[disabled]{opacity:.55;cursor:wait}
+input,select,textarea{font:inherit;color:var(--ink);border:1.5px solid var(--mist);border-radius:12px;padding:10px 12px;background:#fff;width:100%}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--cobalt);box-shadow:0 0 0 4px rgba(35,64,255,.12)}
+
+/* Login */
+.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--ink);
+  background-image:radial-gradient(60% 60% at 80% 10%,rgba(35,64,255,.5),transparent 70%),radial-gradient(50% 50% at 0% 100%,rgba(35,64,255,.3),transparent 70%)}
+.login-card{width:min(400px,100%);background:#fff;border-radius:24px;padding:30px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:-.03em}
+.login-card h1{font-family:var(--display);font-size:22px;margin:20px 0 4px;letter-spacing:-.02em}
+.login-card p{color:var(--muted);font-size:14px;margin-bottom:18px}
+.login-card label{display:block;font-size:13px;font-weight:600;margin:12px 0 6px}
+.login-card .btn{width:100%;margin-top:18px;padding:12px}
+.err{color:var(--bad);font-size:14px;font-weight:600;margin-top:12px;min-height:21px}
+
+/* Shell */
+.top{position:sticky;top:0;z-index:10;background:var(--ink);color:#fff}
+.top .in{max-width:1280px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px}
+.top .tag{font-size:12px;font-weight:600;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);padding:3px 10px;border-radius:999px}
+.top .me{margin-inline-start:auto;font-size:13.5px;color:#AEB6D9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.25);padding:8px 14px}
+.top .btn-ghost:hover{background:rgba(255,255,255,.1)}
+main{max-width:1280px;margin:0 auto;padding:24px 20px 60px}
+h2{font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:-.02em}
+.sub{color:var(--muted);margin-top:2px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:20px 0}
+.stat{background:#fff;border:1px solid var(--mist);border-radius:16px;padding:14px 16px}
+.stat span{font-size:12.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.stat b{display:block;font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.02em;line-height:1.2;font-variant-numeric:tabular-nums}
+.stat.hl{background:var(--ink);color:#fff;border-color:var(--ink)}
+.stat.hl span{color:#AEB6D9}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.tabs{display:flex;gap:4px;background:#fff;border:1px solid var(--mist);border-radius:999px;padding:4px}
+.tabs button{border:0;background:transparent;padding:7px 14px;border-radius:999px;font-weight:600;font-size:14px;color:var(--muted)}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.tabs .n{font-variant-numeric:tabular-nums;opacity:.75;margin-inline-start:4px}
+.search{flex:1;min-width:200px;max-width:360px;border-radius:999px;padding:9px 16px}
+.bar .right{margin-inline-start:auto;display:flex;gap:8px;align-items:center;color:var(--muted);font-size:13px}
+
+/* Table */
+.tbl-wrap{background:#fff;border:1px solid var(--mist);border-radius:18px;overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:left;font-weight:600;padding:12px 14px;background:#FAFBFE;border-bottom:1px solid var(--mist);white-space:nowrap}
+td{padding:12px 14px;border-bottom:1px solid #EEF0F8;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tbody tr{cursor:pointer;transition:background .15s}
+tbody tr:hover{background:#F7F8FF}
+tbody tr.sel{background:#EEF0FF}
+td .biz{font-weight:600}
+td .small{font-size:13px;color:var(--muted)}
+.ar{font-family:'IBM Plex Sans Arabic',var(--body)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.pill.pending{background:var(--wait-bg);color:var(--wait)}
+.pill.approved{background:var(--ink);color:#fff}
+.pill.approved::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--tick)}
+.pill.rejected{background:var(--bad-bg);color:var(--bad)}
+.plan{font-family:var(--display);font-weight:700;text-transform:capitalize}
+.empty{padding:50px 20px;text-align:center;color:var(--muted)}
+
+/* Drawer */
+.scrim{position:fixed;inset:0;background:rgba(10,14,31,.45);z-index:30;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,100vw);background:#fff;z-index:31;transform:translateX(100%);transition:transform .25s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column;box-shadow:-30px 0 60px -30px rgba(0,0,0,.4)}
+.drawer.on{transform:none}
+.d-head{display:flex;align-items:flex-start;gap:12px;padding:18px 20px;border-bottom:1px solid var(--mist)}
+.d-head h3{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1.25}
+.xbtn{margin-inline-start:auto;width:38px;height:38px;border-radius:12px;border:1px solid var(--mist);background:#fff;font-size:17px;flex-shrink:0}
+.d-body{flex:1;overflow-y:auto;padding:18px 20px}
+dl.kv{display:grid;grid-template-columns:130px 1fr;gap:9px 14px;font-size:14.5px}
+dl.kv dt{color:var(--muted)}
+dl.kv dd{font-weight:500;overflow-wrap:anywhere}
+dl.kv a{color:var(--cobalt);font-weight:600;text-decoration:none}
+dl.kv a:hover{text-decoration:underline}
+.proof{margin-top:18px;border:1px solid var(--mist);border-radius:16px;overflow:hidden;background:var(--paper)}
+.proof .ph{padding:10px 14px;font-size:13px;font-weight:600;display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--mist);background:#fff}
+.proof .ph a{color:var(--cobalt);text-decoration:none}
+.proof img{display:block;width:100%;max-height:520px;object-fit:contain;background:#E9ECF5}
+.proof .none{padding:30px;text-align:center;color:var(--muted);font-size:14px}
+.review{margin-top:18px;background:var(--paper);border-radius:16px;padding:14px;font-size:14px}
+.d-foot{border-top:1px solid var(--mist);padding:14px 20px;display:grid;gap:10px;background:#FAFBFE}
+.d-foot .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.d-foot label{font-size:13px;font-weight:600;color:var(--muted)}
+.d-foot select{width:auto;padding:8px 10px}
+.d-foot textarea{min-height:60px;resize:vertical}
+.d-foot .grow{flex:1}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;font-weight:600;font-size:14px;opacity:0;transition:all .25s;z-index:50;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%)}
+
+@media (max-width:960px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat.hl{grid-column:1/-1}
+  th.hide-m,td.hide-m{display:none}
+}
+@media (max-width:600px){
+  main{padding:18px 12px 40px}
+  .top .in{padding:10px 12px}
+  .top .me{display:none}
+  .top #logout{margin-inline-start:auto}
+  .bar .right{margin-inline-start:0;width:100%}
+  .search{max-width:none}
+  .tabs{width:100%;overflow-x:auto}
+  th.hide-s,td.hide-s{display:none}
+  dl.kv{grid-template-columns:1fr}
+  dl.kv dt{margin-top:6px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 64 64">
+    <rect x="4" y="4" width="56" height="46" rx="14" fill="#2340FF"/>
+    <path d="M12 46 L10 62 L28 50 Z" fill="#2340FF"/>
+    <path d="M19 28 L29 38 L46 18" fill="none" stroke="#FFC933" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<!-- ============ Login ============ -->
+<section class="login hidden" id="loginView">
+  <form class="login-card" id="loginForm">
+    <div class="brand"><svg width="34" height="34"><use href="#mark"/></svg>khalas</div>
+    <h1>Admin dashboard</h1>
+    <p>Log in with your khalas account. Only admins can see sign-ups.</p>
+    <label for="lEmail">Email</label><input id="lEmail" type="email" autocomplete="username" required>
+    <label for="lPw">Password</label><input id="lPw" type="password" autocomplete="current-password" required>
+    <button class="btn btn-primary" type="submit" id="lBtn">Log in</button>
+    <div class="err" id="lErr" role="alert"></div>
+  </form>
+</section>
+
+<!-- ============ Dashboard ============ -->
+<div class="hidden" id="appView">
+  <header class="top"><div class="in">
+    <div class="brand" style="font-size:21px"><svg width="30" height="30"><use href="#mark"/></svg>khalas</div>
+    <span class="tag">Admin</span>
+    <span class="me" id="me"></span>
+    <button class="btn btn-ghost" id="logout" type="button">Log out</button>
+  </div></header>
+
+  <main>
+    <h2>Founding sign-ups</h2>
+    <p class="sub">Check each InstaPay screenshot, then approve to create the seller's khalas login.</p>
+
+    <div class="stats">
+      <div class="stat hl"><span>Pending review</span><b id="stPending">0</b></div>
+      <div class="stat"><span>Approved</span><b id="stApproved">0</b></div>
+      <div class="stat"><span>Rejected</span><b id="stRejected">0</b></div>
+      <div class="stat"><span>All sign-ups</span><b id="stAll">0</b></div>
+      <div class="stat"><span>Approved payments</span><b id="stMoney">0 EGP</b></div>
+    </div>
+
+    <div class="bar">
+      <div class="tabs" role="group" aria-label="Status">
+        <button type="button" data-f="pending" aria-pressed="true">Pending<span class="n" id="nPending"></span></button>
+        <button type="button" data-f="approved" aria-pressed="false">Approved<span class="n" id="nApproved"></span></button>
+        <button type="button" data-f="rejected" aria-pressed="false">Rejected<span class="n" id="nRejected"></span></button>
+        <button type="button" data-f="all" aria-pressed="false">All<span class="n" id="nAll"></span></button>
+      </div>
+      <input class="search" id="q" type="search" placeholder="Search name, email, mobile…" aria-label="Search">
+      <div class="right"><span id="updated"></span><button class="btn btn-ghost" id="refresh" type="button">Refresh</button></div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr>
+          <th>Business</th><th class="hide-s">Contact</th><th class="hide-m">Activity</th><th class="hide-m">Plan</th>
+          <th class="hide-s">Paid from</th><th class="hide-m">Submitted</th><th>Status</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="empty hidden" id="empty">Nothing here.</div>
+    </div>
+  </main>
+</div>
+
+<!-- ============ Detail drawer ============ -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="dTitle">
+  <div class="d-head">
+    <div><h3 id="dTitle"></h3><div id="dStatus" style="margin-top:6px"></div></div>
+    <button class="xbtn" id="dClose" type="button" aria-label="Close">✕</button>
+  </div>
+  <div class="d-body">
+    <dl class="kv" id="dKv"></dl>
+    <div class="proof">
+      <div class="ph"><span>InstaPay screenshot</span><a id="dProofOpen" href="#" target="_blank" rel="noopener">Open full size</a></div>
+      <div id="dProof"></div>
+    </div>
+    <div class="review hidden" id="dReview"></div>
+  </div>
+  <div class="d-foot" id="dFoot">
+    <div class="row">
+      <label for="dPlan">Plan</label>
+      <select id="dPlan"><option value="starter">Starter</option><option value="growth">Growth</option><option value="scale">Scale</option><option value="enterprise">Enterprise</option></select>
+      <button class="btn btn-ok grow" id="dApprove" type="button">Approve and create login</button>
+    </div>
+    <div class="row">
+      <textarea id="dNote" class="grow" placeholder="Reason for rejecting (optional, for your records)"></textarea>
+    </div>
+    <div class="row"><button class="btn btn-bad grow" id="dReject" type="button">Reject</button></div>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  var SB_URL="https://brygybistdlkmrlurixh.supabase.co";
+  var SB_KEY="sb_publishable_IbyNNuowPDbHohst4YNn0w_vkNx2bqH";
+  var BUCKET="payment-proofs";
+  var COLS="id,created_at,status,business_name,owner_name,activity,city,mobile,email,instagram,plan,instapay_from,amount,proof_path,lang,review_note,reviewed_at,user_id";
+
+  var sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,storageKey:"khalas-admin"}});
+  var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+  var all=[], filter="pending", query="", current=null, timer=null;
+
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]}); }
+  function hasAr(s){ return /[؀-ۿ]/.test(s||""); }
+  function fmt(d){ return new Date(d).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}); }
+  function toast(t){ var e=$("#toast"); e.textContent=t; e.classList.add("on"); clearTimeout(e._t); e._t=setTimeout(function(){e.classList.remove("on")},2600); }
+  function show(view){ $("#loginView").classList.toggle("hidden",view!=="login"); $("#appView").classList.toggle("hidden",view!=="app"); }
+
+  /* ---------- Auth ---------- */
+  function boot(){
+    sb.auth.getSession().then(function(r){
+      var s=r.data && r.data.session;
+      if(!s){ show("login"); return; }
+      sb.rpc("is_admin").then(function(a){
+        if(a.data===true){ $("#me").textContent=s.user.email; show("app"); load(); startAuto(); }
+        else { sb.auth.signOut(); show("login"); $("#lErr").textContent="This account isn't an admin."; }
+      });
+    });
+  }
+  $("#loginForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var b=$("#lBtn"); b.disabled=true; $("#lErr").textContent="";
+    sb.auth.signInWithPassword({email:$("#lEmail").value.trim(),password:$("#lPw").value})
+      .then(function(r){ if(r.error) throw r.error; $("#lPw").value=""; boot(); })
+      .catch(function(err){ $("#lErr").textContent=/invalid/i.test(err.message)?"Wrong email or password.":err.message; })
+      .then(function(){ b.disabled=false; });
+  });
+  $("#logout").addEventListener("click",function(){ clearInterval(timer); sb.auth.signOut().then(function(){ all=[]; show("login"); }); });
+
+  /* ---------- Data ---------- */
+  function load(){
+    return sb.from("signups").select(COLS).order("created_at",{ascending:false}).limit(1000)
+      .then(function(r){
+        if(r.error){ toast("Couldn't load: "+r.error.message); return; }
+        all=r.data||[]; render();
+        $("#updated").textContent="Updated "+new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
+        if(current){ var fresh=all.find(function(x){return x.id===current.id}); if(fresh) openRow(fresh,true); }
+      });
+  }
+  function startAuto(){ clearInterval(timer); timer=setInterval(function(){ if(!document.hidden) load(); },60000); }
+  $("#refresh").addEventListener("click",load);
+
+  function counts(){
+    var c={pending:0,approved:0,rejected:0,all:all.length,money:0};
+    all.forEach(function(x){ c[x.status]++; if(x.status==="approved") c.money+=Number(x.amount)||0; });
+    return c;
+  }
+  function render(){
+    var c=counts();
+    $("#stPending").textContent=c.pending; $("#stApproved").textContent=c.approved; $("#stRejected").textContent=c.rejected;
+    $("#stAll").textContent=c.all; $("#stMoney").textContent=c.money.toLocaleString("en")+" EGP";
+    $("#nPending").textContent=c.pending; $("#nApproved").textContent=c.approved; $("#nRejected").textContent=c.rejected; $("#nAll").textContent=c.all;
+    document.title=(c.pending?"("+c.pending+") ":"")+"khalas admin";
+    var q=query.toLowerCase();
+    var list=all.filter(function(x){
+      if(filter!=="all" && x.status!==filter) return false;
+      if(!q) return true;
+      return [x.business_name,x.owner_name,x.email,x.mobile,x.instagram,x.instapay_from].join(" ").toLowerCase().indexOf(q)>=0;
+    });
+    $("#rows").innerHTML=list.map(function(x){
+      return '<tr data-id="'+esc(x.id)+'"'+(current&&current.id===x.id?' class="sel"':'')+'>'+
+        '<td><div class="biz'+(hasAr(x.business_name)?' ar':'')+'">'+esc(x.business_name)+'</div><div class="small'+(hasAr(x.owner_name)?' ar':'')+'">'+esc(x.owner_name)+'</div></td>'+
+        '<td class="hide-s"><div>'+esc(x.mobile)+'</div><div class="small">'+esc(x.email)+'</div></td>'+
+        '<td class="hide-m"><div>'+esc(x.activity)+'</div><div class="small">'+esc(x.city)+'</div></td>'+
+        '<td class="hide-m"><span class="plan">'+esc(x.plan)+'</span></td>'+
+        '<td class="hide-s">'+esc(x.instapay_from)+'</td>'+
+        '<td class="hide-m small">'+fmt(x.created_at)+'</td>'+
+        '<td><span class="pill '+esc(x.status)+'">'+esc(x.status[0].toUpperCase()+x.status.slice(1))+'</span></td></tr>';
+    }).join("");
+    $("#empty").classList.toggle("hidden",list.length>0);
+    $("#empty").textContent = all.length ? "Nothing matches." : "No sign-ups yet. They'll appear here as soon as someone reserves a spot.";
+  }
+  $$(".tabs button").forEach(function(b){ b.addEventListener("click",function(){
+    $$(".tabs button").forEach(function(x){x.setAttribute("aria-pressed","false")}); b.setAttribute("aria-pressed","true");
+    filter=b.getAttribute("data-f"); render();
+  }); });
+  $("#q").addEventListener("input",function(){ query=this.value.trim(); render(); });
+  $("#rows").addEventListener("click",function(e){
+    var tr=e.target.closest("tr"); if(!tr) return;
+    var x=all.find(function(r){return r.id===tr.getAttribute("data-id")}); if(x) openRow(x);
+  });
+
+  /* ---------- Drawer ---------- */
+  function openRow(x,keepImg){
+    current=x;
+    $("#dTitle").textContent=x.business_name; $("#dTitle").classList.toggle("ar",hasAr(x.business_name));
+    $("#dStatus").innerHTML='<span class="pill '+esc(x.status)+'">'+esc(x.status[0].toUpperCase()+x.status.slice(1))+'</span>';
+    var wa="https://wa.me/20"+x.mobile.replace(/^0/,"");
+    var ig=x.instagram ? '<a href="https://instagram.com/'+esc(x.instagram.replace(/^@/,""))+'" target="_blank" rel="noopener">'+esc(x.instagram)+'</a>' : '—';
+    var kv=[
+      ["Owner",esc(x.owner_name)],
+      ["Mobile",'<a href="'+wa+'" target="_blank" rel="noopener">'+esc(x.mobile)+'</a> <span class="small">(WhatsApp)</span>'],
+      ["Email",'<a href="mailto:'+esc(x.email)+'">'+esc(x.email)+'</a>'],
+      ["Instagram",ig],
+      ["Activity",esc(x.activity)],
+      ["Governorate",esc(x.city||"—")],
+      ["Plan chosen",'<span class="plan">'+esc(x.plan)+'</span>'],
+      ["Paid from",esc(x.instapay_from)],
+      ["Amount",esc(x.amount)+" EGP"],
+      ["Language",x.lang==="ar"?"Arabic":"English"],
+      ["Submitted",fmt(x.created_at)],
+      ["Reference",esc(x.id.slice(0,8).toUpperCase())]
+    ];
+    $("#dKv").innerHTML=kv.map(function(p){return "<dt>"+p[0]+"</dt><dd>"+p[1]+"</dd>"}).join("");
+    $("#dPlan").value=x.plan;
+    $("#dNote").value="";
+    var pending=x.status==="pending";
+    $("#dFoot").classList.toggle("hidden",!pending);
+    var rv=$("#dReview");
+    if(!pending){
+      rv.classList.remove("hidden");
+      rv.innerHTML=(x.status==="approved"
+        ? "<b>Approved</b> "+(x.reviewed_at?fmt(x.reviewed_at):"")+". The seller can now log in at <a href='https://khalas-app.vercel.app/login' target='_blank' rel='noopener'>khalas-app.vercel.app</a> with "+esc(x.email)+"."
+        : "<b>Rejected</b> "+(x.reviewed_at?fmt(x.reviewed_at):"")+(x.review_note?". Note: "+esc(x.review_note):"."));
+    } else rv.classList.add("hidden");
+    if(!keepImg) loadProof(x);
+    $("#drawer").classList.add("on"); $("#drawer").setAttribute("aria-hidden","false"); $("#scrim").classList.add("on");
+    $$("#rows tr").forEach(function(tr){ tr.classList.toggle("sel",tr.getAttribute("data-id")===x.id); });
+  }
+  function loadProof(x){
+    var box=$("#dProof"); box.innerHTML='<div class="none">Loading screenshot…</div>'; $("#dProofOpen").classList.add("hidden");
+    sb.storage.from(BUCKET).createSignedUrl(x.proof_path,600).then(function(r){
+      if(current!==x) return;
+      if(r.error||!r.data){ box.innerHTML='<div class="none">Couldn\'t load the screenshot.</div>'; return; }
+      var u=r.data.signedUrl;
+      box.innerHTML='<img alt="InstaPay transfer screenshot from '+esc(x.business_name)+'" src="'+esc(u)+'">';
+      if(/\.(heic|heif)$/i.test(x.proof_path)) box.innerHTML='<div class="none">HEIC image: use "Open full size" to download it.</div>';
+      var a=$("#dProofOpen"); a.href=u; a.classList.remove("hidden");
+    });
+  }
+  function closeDrawer(){ current=null; $("#drawer").classList.remove("on"); $("#drawer").setAttribute("aria-hidden","true"); $("#scrim").classList.remove("on"); $$("#rows tr").forEach(function(tr){tr.classList.remove("sel")}); }
+  $("#dClose").addEventListener("click",closeDrawer);
+  $("#scrim").addEventListener("click",closeDrawer);
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeDrawer(); });
+
+  function act(btn,fn,msg){
+    if(!current) return;
+    var x=current; $$("#dFoot button").forEach(function(b){b.disabled=true});
+    fn(x).then(function(r){
+      if(r.error) throw r.error;
+      toast(msg(x)); return load();
+    }).catch(function(e){
+      var m=e.message||String(e);
+      toast(/email_taken/.test(m)?"That email already has a khalas login.":/not_pending/.test(m)?"Already reviewed. Refreshing.":/not_admin/.test(m)?"Your account isn't an admin.":"Failed: "+m);
+      load();
+    }).then(function(){ $$("#dFoot button").forEach(function(b){b.disabled=false}); });
+  }
+  $("#dApprove").addEventListener("click",function(){
+    if(!current || !confirm("Approve "+current.business_name+" and create a khalas login for "+current.email+"?")) return;
+    act(this,function(x){ return sb.rpc("approve_signup",{p_id:x.id,p_plan:$("#dPlan").value}); },function(x){ return "Approved. "+x.email+" can log in now."; });
+  });
+  $("#dReject").addEventListener("click",function(){
+    if(!current || !confirm("Reject "+current.business_name+"?")) return;
+    act(this,function(x){ return sb.rpc("reject_signup",{p_id:x.id,p_note:$("#dNote").value.trim()}); },function(){ return "Rejected."; });
+  });
+
+  boot();
+})();
+</script>
+</body>
+</html>

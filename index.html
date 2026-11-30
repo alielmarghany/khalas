@@ -40,6 +40,7 @@
 html[lang="en"]{--body:var(--en);--head:var(--display);--lh:1.6;--lh-head:1.08}
 *,*::before,*::after{box-sizing:border-box}
 *{margin:0}
+[hidden]{display:none!important}
 html{background:var(--paper);scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
 body{background:var(--paper);color:var(--ink);font-family:var(--body);line-height:var(--lh);font-size:17px;overflow-x:hidden}
 img,svg{display:block;max-width:100%}
@@ -311,9 +312,70 @@ html[dir="rtl"] .modal-head{padding:16px 22px 16px 18px}
 .modal-head p{font-size:14px;color:var(--muted);line-height:1.5}
 .xbtn{width:40px;height:40px;border-radius:12px;border:1px solid var(--mist);background:#fff;font-size:18px;line-height:1;flex-shrink:0;transition:background .2s}
 .xbtn:hover{background:var(--mist)}
-.modal iframe{border:0;width:100%;height:min(680px,calc(100dvh - 170px));display:block;background:#fff}
 .modal-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 22px;border-top:1px solid var(--mist);font-size:14px;color:var(--muted);background:var(--paper)}
-.modal-foot .btn{padding:10px 18px;font-size:14px}
+.modal-foot .btn{padding:11px 20px;font-size:15px}
+.modal-foot .btn[disabled]{opacity:.55;cursor:wait;transform:none}
+.modal-foot .acts{display:flex;gap:8px;margin-inline-start:auto}
+
+/* Sign-up wizard */
+.su-progress{display:flex;gap:6px;padding:12px 22px 0}
+.su-progress i{flex:1;height:4px;border-radius:4px;background:var(--mist);transition:background .3s}
+.su-progress i.on{background:var(--cobalt)}
+.su-body{overflow-y:auto;padding:18px 22px 22px;flex:1;min-height:0}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px 14px}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.f.wide{grid-column:1/-1}
+.f label,.f .lbl{font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.5}
+.f label .opt{font-weight:400;color:var(--muted)}
+.f input,.f select{font:inherit;font-size:15.5px;width:100%;padding:11px 13px;border:1.5px solid var(--mist);border-radius:12px;background:#fff;color:var(--ink);transition:border-color .2s,box-shadow .2s;line-height:1.4}
+.f input:focus,.f select:focus{outline:0;border-color:var(--cobalt);box-shadow:0 0 0 4px rgba(35,64,255,.12)}
+.f.bad input,.f.bad select,.f.bad .drop{border-color:#D93025}
+.f .hint{font-size:12.5px;color:var(--muted);line-height:1.5}
+.f .msg{font-size:12.5px;color:#D93025;line-height:1.5;display:none}
+.f.bad .msg{display:block}
+.ltr-in{direction:ltr;text-align:left}
+html[dir="rtl"] .ltr-in{text-align:right}
+.pw-wrap{position:relative}
+.pw-wrap input{padding-inline-end:64px}
+.pw-wrap button{position:absolute;inset-block:6px;inset-inline-end:6px;border:0;background:var(--paper);border-radius:9px;padding:0 10px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.plans-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.plans-pick label{position:relative;border:1.5px solid var(--mist);border-radius:14px;padding:10px 12px;cursor:pointer;transition:border-color .2s,background .2s;display:block}
+.plans-pick input{position:absolute;opacity:0;pointer-events:none}
+.plans-pick b{display:block;font-family:var(--display);font-weight:800;font-size:16px;letter-spacing:-.01em}
+.plans-pick small{display:block;font-size:12px;color:var(--muted);line-height:1.45;font-weight:400}
+.plans-pick label.on{border-color:var(--cobalt);background:#F1F3FF}
+.plans-pick label.kf{box-shadow:0 0 0 4px rgba(35,64,255,.18)}
+.pay-card{background:var(--ink);color:#fff;border-radius:18px;padding:20px;margin-bottom:18px;position:relative;overflow:hidden;
+  background-image:radial-gradient(80% 90% at 100% 0%,rgba(35,64,255,.55),transparent 70%)}
+.pay-card .amt{font-family:var(--display);font-weight:800;font-size:34px;letter-spacing:-.02em;line-height:1.1}
+.pay-card .amt small{font-size:15px;font-weight:600;color:var(--muted-on-dark);letter-spacing:0}
+.pay-card .to{margin-top:12px;font-size:13.5px;color:var(--muted-on-dark)}
+.pay-num{display:flex;align-items:center;gap:10px;margin-top:4px;flex-wrap:wrap}
+.pay-num b{font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:.02em;direction:ltr;unicode-bidi:isolate}
+.copy-btn{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}
+.copy-btn:hover{background:rgba(255,255,255,.16)}
+.pay-steps{margin:14px 0 0;padding-inline-start:20px;font-size:14px;color:#D5DAF2;display:grid;gap:4px}
+.drop{border:2px dashed #C9D0F2;border-radius:16px;padding:18px;text-align:center;cursor:pointer;transition:border-color .2s,background .2s;background:#FAFBFF;display:block}
+.drop:hover,.drop.over{border-color:var(--cobalt);background:#F1F3FF}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.drop .big{font-weight:600;font-size:15px}
+.drop .small{font-size:12.5px;color:var(--muted)}
+.drop img{max-height:180px;max-width:100%;margin:10px auto 0;border-radius:10px;border:1px solid var(--mist)}
+.su-done{text-align:center;padding:26px 6px 10px}
+.su-done .big-tick{width:76px;height:76px;border-radius:50%;background:var(--ink);display:grid;place-items:center;margin:0 auto 18px;animation:pillpop .6s cubic-bezier(.3,1.6,.5,1) both}
+.su-done h4{font-family:var(--head);font-size:24px;line-height:1.4;margin-bottom:8px}
+.su-done p{color:var(--muted);max-width:44ch;margin:0 auto 8px}
+.su-done .ref{display:inline-block;margin-top:8px;font-family:var(--en);font-size:13px;background:var(--paper);border:1px solid var(--mist);border-radius:999px;padding:4px 12px;direction:ltr}
+.su-err{color:#D93025;font-weight:600;font-size:14px;line-height:1.5}
+@media (max-width:560px){
+  .fgrid{grid-template-columns:1fr}
+  .plans-pick{grid-template-columns:1fr}
+  .su-body{padding:16px}
+  .modal-foot{padding:12px 16px}
+  .modal-foot .acts{width:100%}
+  .modal-foot .acts .btn{flex:1}
+  dialog.modal{max-height:calc(100dvh - 16px);width:calc(100vw - 16px)}
+}
 
 /* ============ Reveal: content is visible at rest; animation only plays as an element enters ============ */
 .rv.pre{opacity:0;transform:translateY(24px)}
@@ -664,14 +726,101 @@ html[dir="rtl"] .modal-head{padding:16px 22px 16px 18px}
   </div>
 </footer>
 
-<!-- ================= WAITLIST MODAL ================= -->
+<!-- ================= SIGN-UP MODAL (3 steps: account, InstaPay, done) ================= -->
 <dialog class="modal" id="waitlist" aria-labelledby="wlTitle">
   <div class="modal-head">
-    <div><h3 id="wlTitle" data-i18n="modal.h">احجز مكانك في خلّص</h3><p data-i18n="modal.p">املا الفورم واحجز مكانك كسيلر مؤسس بـ 99 جنيه.</p></div>
+    <div><h3 id="wlTitle" data-i18n="su.h">اعمل حسابك في خلّص</h3><p id="suStepTxt" data-i18n="su.s1">خطوة 1 من 2: بيانات البيزنس</p></div>
     <button class="xbtn" type="button" id="wlClose" aria-label="اقفل">✕</button>
   </div>
-  <iframe id="wlFrame" title="Waitlist form" loading="lazy"></iframe>
-  <div class="modal-foot"><span data-i18n="modal.trouble">الفورم بيطلب تسجيل دخول جوجل؟</span> <a class="btn btn-primary" id="wlNewTab" href="#" target="_blank" rel="noopener" data-i18n="modal.newtab">افتح الفورم في تاب جديدة</a></div>
+  <div class="su-progress" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+  <form class="su-body" id="suForm" novalidate autocomplete="on">
+    <!-- Step 1: account -->
+    <div class="su-step" data-step="1">
+      <div class="fgrid">
+        <div class="f"><label for="suBiz" data-i18n="su.biz">اسم البيزنس</label><input id="suBiz" name="business_name" required minlength="2" maxlength="80" autocomplete="organization"><span class="msg" data-i18n="su.req">مطلوب</span></div>
+        <div class="f"><label for="suOwner" data-i18n="su.owner">اسمك</label><input id="suOwner" name="owner_name" required minlength="2" maxlength="80" autocomplete="name"><span class="msg" data-i18n="su.req">مطلوب</span></div>
+        <div class="f"><label for="suAct" data-i18n="su.act">نشاط البيزنس</label>
+          <select id="suAct" name="activity" required>
+            <option value="" data-i18n="su.pick">اختار</option>
+            <option value="Fashion & clothing" data-i18n="act.fashion">ملابس وموضة</option>
+            <option value="Beauty & skincare" data-i18n="act.beauty">تجميل وعناية</option>
+            <option value="Accessories & bags" data-i18n="act.acc">إكسسوارات وشنط</option>
+            <option value="Shoes" data-i18n="act.shoes">أحذية</option>
+            <option value="Home & decor" data-i18n="act.home">ديكور ومنزل</option>
+            <option value="Electronics & gadgets" data-i18n="act.elec">إلكترونيات</option>
+            <option value="Food & sweets" data-i18n="act.food">أكل وحلويات</option>
+            <option value="Kids & toys" data-i18n="act.kids">أطفال ولعب</option>
+            <option value="Handmade & crafts" data-i18n="act.hand">هاند ميد</option>
+            <option value="Other" data-i18n="act.other">حاجة تانية</option>
+          </select><span class="msg" data-i18n="su.req">مطلوب</span></div>
+        <div class="f"><label for="suCity" data-i18n="su.city">المحافظة</label>
+          <select id="suCity" name="city" required>
+            <option value="" data-i18n="su.pick">اختار</option>
+            <option value="Cairo" data-i18n="city.cairo">القاهرة</option>
+            <option value="Giza" data-i18n="city.giza">الجيزة</option>
+            <option value="Alexandria" data-i18n="city.alex">الإسكندرية</option>
+            <option value="Qalyubia" data-i18n="city.qal">القليوبية</option>
+            <option value="Dakahlia" data-i18n="city.dak">الدقهلية</option>
+            <option value="Sharqia" data-i18n="city.sha">الشرقية</option>
+            <option value="Gharbia" data-i18n="city.gha">الغربية</option>
+            <option value="Other" data-i18n="city.other">محافظة تانية</option>
+          </select><span class="msg" data-i18n="su.req">مطلوب</span></div>
+        <div class="f"><label for="suMobile" data-i18n="su.mobile">رقم الموبايل</label><input id="suMobile" name="mobile" class="ltr-in" type="tel" inputmode="tel" required placeholder="01xxxxxxxxx" autocomplete="tel"><span class="msg" data-i18n="su.badmobile">اكتب رقم مصري صحيح، 11 رقم يبدأ بـ 01</span></div>
+        <div class="f"><label for="suEmail" data-i18n="su.email">الإيميل</label><input id="suEmail" name="email" class="ltr-in" type="email" required maxlength="120" autocomplete="email" placeholder="you@example.com"><span class="msg" data-i18n="su.bademail">اكتب إيميل صحيح</span></div>
+        <div class="f"><label for="suIg"><span data-i18n="su.ig">حساب إنستجرام</span> <span class="opt" data-i18n="su.optional">(اختياري)</span></label><input id="suIg" name="instagram" class="ltr-in" maxlength="60" placeholder="@yourbrand"></div>
+        <div class="f"><label for="suPw" data-i18n="su.pw">الباسورد</label><div class="pw-wrap"><input id="suPw" name="password" class="ltr-in" type="password" required minlength="8" maxlength="72" autocomplete="new-password"><button type="button" id="suPwShow" data-i18n="su.show">إظهار</button></div><span class="hint" data-i18n="su.pwhint">8 حروف على الأقل. هتدخل بيه على خلّص بعد الموافقة.</span><span class="msg" data-i18n="su.badpw">الباسورد لازم يكون 8 حروف على الأقل</span></div>
+        <div class="f wide"><span class="lbl" data-i18n="su.plan">الباقة</span>
+          <div class="plans-pick" role="radiogroup">
+            <label><input type="radio" name="plan" value="starter" checked><b>Starter</b><small data-i18n="su.p1">150 أوردر · 599 ج.م/شهر</small></label>
+            <label><input type="radio" name="plan" value="growth"><b>Growth</b><small data-i18n="su.p2">400 أوردر · 999 ج.م/شهر</small></label>
+            <label><input type="radio" name="plan" value="scale"><b>Scale</b><small data-i18n="su.p3">1,000 أوردر · 1,799 ج.م/شهر</small></label>
+          </div>
+          <span class="hint" data-i18n="su.planhint">دلوقتي بتدفع 99 جنيه بس لحجز المكان. الاشتراك بيبدأ مع الإطلاق.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2: InstaPay -->
+    <div class="su-step" data-step="2" hidden>
+      <div class="pay-card">
+        <div class="amt">99 <small data-i18n="su.egp">جنيه</small></div>
+        <div class="to" data-i18n="su.payto">حوّل على إنستاباي للرقم ده:</div>
+        <div class="pay-num"><b id="payNum">01554407052</b><button type="button" class="copy-btn" id="payCopy" data-i18n="su.copy">انسخ الرقم</button></div>
+        <ol class="pay-steps">
+          <li data-i18n="su.ps1">افتح إنستاباي واختار تحويل لرقم موبايل.</li>
+          <li data-i18n="su.ps2">ابعت 99 جنيه للرقم 01554407052.</li>
+          <li data-i18n="su.ps3">خد سكرين شوت لرسالة نجاح التحويل وارفعها هنا.</li>
+        </ol>
+      </div>
+      <div class="fgrid">
+        <div class="f wide"><label for="suFrom" data-i18n="su.from">الرقم أو عنوان إنستاباي اللي حوّلت منه</label><input id="suFrom" name="instapay_from" class="ltr-in" required minlength="3" maxlength="60" placeholder="01xxxxxxxxx / name@instapay"><span class="msg" data-i18n="su.req">مطلوب</span></div>
+        <div class="f wide"><span class="lbl" data-i18n="su.shot">سكرين شوت التحويل</span>
+          <label class="drop" id="suDrop"><input type="file" id="suFile" accept="image/png,image/jpeg,image/webp,image/heic,image/heif">
+            <div class="big" data-i18n="su.drop">اضغط لاختيار الصورة أو اسحبها هنا</div>
+            <div class="small" data-i18n="su.dropsmall">PNG أو JPG، لحد 5 ميجا</div>
+            <img id="suPreview" alt="" hidden>
+          </label>
+          <span class="msg" id="suFileMsg" data-i18n="su.badfile">ارفع صورة التحويل (لحد 5 ميجا)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3: done -->
+    <div class="su-step su-done" data-step="3" hidden>
+      <div class="big-tick"><svg width="38" height="38" style="color:var(--tick)"><use href="#tick"/></svg></div>
+      <h4 data-i18n="su.doneh">طلبك وصل!</h4>
+      <p data-i18n="su.donep">هنراجع التحويل خلال 24 ساعة. أول ما نوافق، ادخل على خلّص بالإيميل والباسورد اللي اخترتهم.</p>
+      <p><a href="https://khalas-app.vercel.app/login" target="_blank" rel="noopener" style="color:var(--cobalt);font-weight:600">khalas-app.vercel.app</a></p>
+      <span class="ref" id="suRef"></span>
+    </div>
+  </form>
+  <div class="modal-foot">
+    <span class="su-err" id="suErr" role="alert"></span>
+    <div class="acts">
+      <button class="btn btn-ghost" type="button" id="suBack" hidden data-i18n="su.back">رجوع</button>
+      <button class="btn btn-primary" type="button" id="suNext" data-i18n="su.next">التالي: الدفع</button>
+    </div>
+  </div>
 </dialog>
 
 <script>
@@ -679,7 +828,12 @@ html[dir="rtl"] .modal-head{padding:16px 22px 16px 18px}
   "use strict";
 
   /* ================= CONFIG ================= */
-  var FORM_URL  = "https://docs.google.com/forms/d/e/1FAIpQLSdJXZqwfJOg6l4epLtpjJDd_RZk_UFiGGery0Fzs_PRsQZPmA/viewform?embedded=true";
+  // Supabase (same project as the khalas app). The publishable key is meant to be public;
+  // the signups table is only writable through submit_signup() and only readable by admins.
+  var SB_URL = "https://brygybistdlkmrlurixh.supabase.co";
+  var SB_KEY = "sb_publishable_IbyNNuowPDbHohst4YNn0w_vkNx2bqH";
+  var PROOF_BUCKET = "payment-proofs";
+  var MAX_PROOF = 5 * 1024 * 1024;
   // "Wasla Waitlist (Responses)" sheet, response tab. Every data row = one reserved seat.
   // Count-only query: visitors receive the non-empty counts of columns A-D, never names/emails/phones.
   // The highest of the four counts = rows (one manually added row has no timestamp).
@@ -737,11 +891,39 @@ html[dir="rtl"] .modal-head{padding:16px 22px 16px 18px}
     "seats.p":"Only 400 spots for founding sellers. Every reserved spot is counted here as it happens.",
     "seats.of":"of 400 reserved","seats.left":"spots left",
     "foot.links":"Links","foot.contact":"Contact","foot.made":"Made for Egypt's sellers.",
-    "modal.h":"Reserve your spot in khalas","modal.p":"Fill in the form to reserve a founding seller spot for 99 EGP.",
-    "modal.trouble":"Form asking for a Google sign-in?","modal.newtab":"Open the form in a new tab"
+    "su.h":"Create your khalas account","su.s1":"Step 1 of 2: your business","su.s2":"Step 2 of 2: pay with InstaPay","su.s3":"All done",
+    "su.biz":"Business name","su.owner":"Your name","su.act":"Business activity","su.city":"Governorate","su.pick":"Choose",
+    "su.mobile":"Mobile number","su.email":"Email","su.ig":"Instagram account","su.optional":"(optional)",
+    "su.pw":"Password","su.show":"Show","su.hide":"Hide","su.pwhint":"At least 8 characters. You'll log in to khalas with it once approved.",
+    "su.plan":"Plan","su.p1":"150 orders · 599 EGP/month","su.p2":"400 orders · 999 EGP/month","su.p3":"1,000 orders · 1,799 EGP/month",
+    "su.planhint":"Today you only pay 99 EGP to reserve your spot. The subscription starts at launch.",
+    "su.req":"Required","su.badmobile":"Enter a valid Egyptian number: 11 digits starting with 01","su.bademail":"Enter a valid email",
+    "su.badpw":"Password must be at least 8 characters",
+    "act.fashion":"Fashion & clothing","act.beauty":"Beauty & skincare","act.acc":"Accessories & bags","act.shoes":"Shoes","act.home":"Home & decor",
+    "act.elec":"Electronics & gadgets","act.food":"Food & sweets","act.kids":"Kids & toys","act.hand":"Handmade & crafts","act.other":"Other",
+    "city.cairo":"Cairo","city.giza":"Giza","city.alex":"Alexandria","city.qal":"Qalyubia","city.dak":"Dakahlia","city.sha":"Sharqia","city.gha":"Gharbia","city.other":"Another governorate",
+    "su.egp":"EGP","su.payto":"Send it with InstaPay to this number:","su.copy":"Copy number","su.copied":"Copied ✓",
+    "su.ps1":"Open InstaPay and choose transfer to a mobile number.","su.ps2":"Send 99 EGP to 01554407052.","su.ps3":"Screenshot the success message and upload it here.",
+    "su.from":"Number or InstaPay address you paid from","su.shot":"Transfer screenshot",
+    "su.drop":"Tap to choose the image or drop it here","su.dropsmall":"PNG or JPG, up to 5 MB","su.badfile":"Upload the transfer screenshot (up to 5 MB)",
+    "su.doneh":"Request received!","su.donep":"We'll check the transfer within 24 hours. Once approved, log in to khalas with the email and password you chose.",
+    "su.back":"Back","su.next":"Next: payment","su.submit":"Submit","su.sending":"Sending…","su.close":"Close",
+    "su.e.email_taken":"This email already has a khalas account. Log in instead.","su.e.email_pending":"This email already has a request under review.",
+    "su.e.weak_password":"Password must be at least 8 characters.","su.e.proof_missing":"The screenshot didn't upload. Try again.",
+    "su.e.mobile":"Check the mobile number.","su.e.net":"Couldn't send. Check your connection and try again."
   };
   var AR = {};
   $$("[data-i18n]").forEach(function(el){ var k=el.getAttribute("data-i18n"); if(!(k in AR)) AR[k]=el.textContent; });
+  // Arabic strings that are not in the HTML at load time.
+  var AR_EXTRA = {
+    "su.s2":"خطوة 2 من 2: الدفع بإنستاباي","su.s3":"تمام كده","su.hide":"إخفاء","su.copied":"اتنسخ ✓",
+    "su.submit":"ابعت الطلب","su.sending":"بيتبعت…","su.close":"اقفل",
+    "su.e.email_taken":"الإيميل ده عليه حساب خلّص بالفعل. سجّل دخول بدل كده.","su.e.email_pending":"الإيميل ده عليه طلب لسه بيتراجع.",
+    "su.e.weak_password":"الباسورد لازم يكون 8 حروف على الأقل.","su.e.proof_missing":"الصورة ما اترفعتش. جرّب تاني.",
+    "su.e.mobile":"راجع رقم الموبايل.","su.e.net":"ما اتبعتش. اتأكد من النت وجرّب تاني."
+  };
+  for(var k in AR_EXTRA) AR[k]=AR_EXTRA[k];
+  function T(k){ return (lang==="ar"?AR:EN)[k]||k; }
 
   // The demo alternates: a WhatsApp chat, then an Instagram DM, then back.
   var DEMO = {
@@ -940,16 +1122,20 @@ html[dir="rtl"] .modal-head{padding:16px 22px 16px 18px}
       if(t<1) requestAnimationFrame(step); else seatShown=n;
     })(start);
   }
+  // Seats taken = old Google Form waitlist + new sign-ups in Supabase (rejected ones don't count).
   function loadSeats(){
     if(!window.fetch){ return; }
-    fetch(SHEET_CSV+"&_="+Date.now(),{cache:"no-store"})
+    var sheet=fetch(SHEET_CSV+"&_="+Date.now(),{cache:"no-store"})
       .then(function(r){ if(!r.ok) throw new Error(r.status); return r.text(); })
       .then(function(t){
         var rows=t.trim().split(/\r?\n/);
         var nums=(rows[1]||"").split(",").map(function(c){ return parseInt(c.replace(/"/g,""),10)||0; });
-        seatCount=Math.max.apply(null,nums.concat([0]));
-      })
-      .catch(function(){ seatCount=0; })
+        return Math.max.apply(null,nums.concat([0]));
+      }).catch(function(){ return 0; });
+    var sb=fetch(SB_URL+"/rest/v1/rpc/signup_seat_count",{method:"POST",headers:{"apikey":SB_KEY,"Content-Type":"application/json"},body:"{}"})
+      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(n){ return parseInt(n,10)||0; }).catch(function(){ return 0; });
+    Promise.all([sheet,sb]).then(function(v){ seatCount=v[0]+v[1]; })
       .then(function(){ whenVisible($("#seats"),function(){ renderSeats(true); }); renderHeroLeft(); });
   }
   function renderHeroLeft(){ $$("[data-seat-left]").forEach(function(el){ el.textContent=TOTAL_SEATS-Math.min(seatCount,TOTAL_SEATS); }); }
@@ -959,22 +1145,156 @@ html[dir="rtl"] .modal-head{padding:16px 22px 16px 18px}
     o.observe(el);
   }
 
-  /* ================= Waitlist modal ================= */
-  var dlg=$("#waitlist"), frame=$("#wlFrame"), lastFocus=null;
-  $("#wlNewTab").href=FORM_URL.replace("?embedded=true","");
+  /* ================= Sign-up modal ================= */
+  var dlg=$("#waitlist"), lastFocus=null, step=1, proofFile=null, sending=false, sbClient=null;
+  var form=$("#suForm"), errBox=$("#suErr"), btnNext=$("#suNext"), btnBack=$("#suBack");
+
+  function sb(){
+    if(!sbClient && window.supabase) sbClient=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
+    return sbClient;
+  }
+  function showStep(n){
+    step=n;
+    $$(".su-step",form).forEach(function(s){ s.hidden = +s.getAttribute("data-step")!==n; });
+    $$(".su-progress i").forEach(function(b,i){ b.classList.toggle("on", i<n); });
+    var st=$("#suStepTxt"); st.setAttribute("data-i18n","su.s"+n); st.textContent=T("su.s"+n);
+    btnBack.hidden = n!==2;
+    btnNext.setAttribute("data-i18n", n===1?"su.next":n===2?"su.submit":"su.close");
+    btnNext.textContent = T(btnNext.getAttribute("data-i18n"));
+    errBox.textContent="";
+    form.scrollTop=0;
+    var first=$(".su-step:not([hidden]) input, .su-step:not([hidden]) select",form);
+    if(first && n<3) setTimeout(function(){ first.focus({preventScroll:true}); },50);
+  }
+  function setBad(input,bad){ var f=input.closest(".f"); if(f) f.classList.toggle("bad",!!bad); return !bad; }
+  function normMobile(v){ v=v.replace(/[^0-9]/g,""); if(v.length===12 && v.indexOf("20")===0) v="0"+v.slice(2); return v; }
+  function validStep1(){
+    var ok=true, firstBad=null;
+    function chk(el,cond){ var good=setBad(el,!cond); if(!good){ ok=false; if(!firstBad) firstBad=el; } }
+    chk($("#suBiz"), $("#suBiz").value.trim().length>=2);
+    chk($("#suOwner"), $("#suOwner").value.trim().length>=2);
+    chk($("#suAct"), !!$("#suAct").value);
+    chk($("#suCity"), !!$("#suCity").value);
+    chk($("#suMobile"), /^01[0125][0-9]{8}$/.test(normMobile($("#suMobile").value)));
+    chk($("#suEmail"), /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($("#suEmail").value.trim()));
+    chk($("#suPw"), $("#suPw").value.length>=8 && $("#suPw").value.length<=72);
+    if(firstBad) firstBad.focus();
+    return ok;
+  }
+  function validStep2(){
+    var ok=setBad($("#suFrom"), $("#suFrom").value.trim().length<3) ? true : false;
+    var fileOk=!!proofFile && proofFile.size<=MAX_PROOF;
+    $("#suFileMsg").closest(".f").classList.toggle("bad",!fileOk);
+    if(!ok) $("#suFrom").focus();
+    return ok && fileOk;
+  }
+  // Live-clear errors as the user fixes a field.
+  $$("input,select",form).forEach(function(el){
+    ["input","change"].forEach(function(ev){ el.addEventListener(ev,function(){ var f=el.closest(".f"); if(f) f.classList.remove("bad"); errBox.textContent=""; }); });
+  });
+  // Plan cards: highlight the checked one (class-based; :has() didn't repaint reliably).
+  function syncPlans(){ $$(".plans-pick label").forEach(function(l){ l.classList.toggle("on", $("input",l).checked); }); }
+  $$('.plans-pick input').forEach(function(r){
+    r.addEventListener("change",syncPlans);
+    r.addEventListener("focus",function(){ r.parentNode.classList.add("kf"); });
+    r.addEventListener("blur",function(){ r.parentNode.classList.remove("kf"); });
+  });
+  syncPlans();
+  $("#suPwShow").addEventListener("click",function(){
+    var pw=$("#suPw"), show=pw.type==="password"; pw.type=show?"text":"password";
+    this.setAttribute("data-i18n",show?"su.hide":"su.show"); this.textContent=T(show?"su.hide":"su.show");
+  });
+  $("#payCopy").addEventListener("click",function(){
+    var b=this, num=$("#payNum").textContent.trim();
+    function done(){ b.setAttribute("data-i18n","su.copied"); b.textContent=T("su.copied"); setTimeout(function(){ b.setAttribute("data-i18n","su.copy"); b.textContent=T("su.copy"); },1800); }
+    try{ navigator.clipboard.writeText(num).then(done,function(){}); }catch(e){}
+  });
+  function takeFile(f){
+    if(!f) return;
+    proofFile=f;
+    var okType=/^image\//.test(f.type) || /\.(heic|heif)$/i.test(f.name);
+    var good=okType && f.size<=MAX_PROOF;
+    $("#suFileMsg").closest(".f").classList.toggle("bad",!good);
+    if(!good){ proofFile=null; return; }
+    var img=$("#suPreview");
+    if(/^image\/(png|jpe?g|webp)$/.test(f.type)){ img.src=URL.createObjectURL(f); img.hidden=false; }
+    else { img.hidden=true; }
+    $("#suDrop .big").textContent=f.name;
+  }
+  $("#suFile").addEventListener("change",function(){ takeFile(this.files[0]); });
+  var drop=$("#suDrop");
+  ["dragenter","dragover"].forEach(function(ev){ drop.addEventListener(ev,function(e){ e.preventDefault(); drop.classList.add("over"); }); });
+  ["dragleave","drop"].forEach(function(ev){ drop.addEventListener(ev,function(e){ e.preventDefault(); drop.classList.remove("over"); }); });
+  drop.addEventListener("drop",function(e){ takeFile(e.dataTransfer.files[0]); });
+
+  function uuid(){
+    if(window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,function(c){ var r=Math.random()*16|0; return (c==="x"?r:(r&3|8)).toString(16); });
+  }
+  function errText(e){
+    var m=(e && (e.message||e.error_description||e.error)) || "";
+    if(/email_taken/.test(m)) return T("su.e.email_taken");
+    if(/email_pending|signups_email_open/.test(m)) return T("su.e.email_pending");
+    if(/weak_password/.test(m)) return T("su.e.weak_password");
+    if(/proof_missing/.test(m)) return T("su.e.proof_missing");
+    if(/mobile/.test(m)) return T("su.e.mobile");
+    return T("su.e.net");
+  }
+  function submit(){
+    if(sending) return;
+    var client=sb();
+    if(!client){ errBox.textContent=T("su.e.net"); return; }
+    sending=true; btnNext.disabled=true; btnBack.disabled=true; btnNext.textContent=T("su.sending"); errBox.textContent="";
+    var ext=(proofFile.name.split(".").pop()||"jpg").toLowerCase().replace("jpeg","jpg");
+    if(!/^(png|jpg|webp|heic|heif)$/.test(ext)) ext="jpg";
+    var path="proofs/"+uuid()+"."+ext;
+    var plan=(form.querySelector('input[name="plan"]:checked')||{}).value||"starter";
+    client.storage.from(PROOF_BUCKET).upload(path,proofFile,{contentType:proofFile.type||"image/jpeg",upsert:false})
+      .then(function(r){ if(r.error) throw r.error;
+        return client.rpc("submit_signup",{p:{
+          business_name:$("#suBiz").value.trim(), owner_name:$("#suOwner").value.trim(),
+          activity:$("#suAct").value, city:$("#suCity").value, mobile:normMobile($("#suMobile").value),
+          email:$("#suEmail").value.trim(), instagram:$("#suIg").value.trim(), plan:plan,
+          password:$("#suPw").value, instapay_from:$("#suFrom").value.trim(), proof_path:path, lang:lang }});
+      })
+      .then(function(r){
+        if(r.error) throw r.error;
+        $("#suRef").textContent="REF "+String(r.data).slice(0,8).toUpperCase();
+        $("#suPw").value="";
+        showStep(3);
+        seatCount+=1; renderSeats(false);
+      })
+      .catch(function(e){ errBox.textContent=errText(e); btnNext.textContent=T("su.submit"); })
+      .then(function(){ sending=false; btnNext.disabled=false; btnBack.disabled=false; });
+  }
+  btnNext.addEventListener("click",function(){
+    if(step===1){ if(validStep1()) showStep(2); }
+    else if(step===2){ if(validStep2()) submit(); }
+    else closeWaitlist();
+  });
+  btnBack.addEventListener("click",function(){ if(!sending) showStep(1); });
+  form.addEventListener("submit",function(e){ e.preventDefault(); btnNext.click(); });
+  form.addEventListener("keydown",function(e){ if(e.key==="Enter" && e.target.tagName==="INPUT" && e.target.type!=="file"){ e.preventDefault(); btnNext.click(); } });
+
+  function resetForm(){
+    form.reset(); syncPlans(); proofFile=null; $("#suPreview").hidden=true; $("#suDrop .big").textContent=T("su.drop");
+    $$(".f.bad",form).forEach(function(f){ f.classList.remove("bad"); });
+    showStep(1);
+  }
   function openWaitlist(){
-    if(!frame.getAttribute("src")) frame.setAttribute("src",FORM_URL);
+    if(step===3) resetForm();
     lastFocus=document.activeElement;
     nav.classList.remove("open");
     if(dlg.showModal){ dlg.showModal(); } else { dlg.setAttribute("open",""); }
     document.body.style.overflow="hidden";
-    $("#wlClose").focus();
+    showStep(step);
   }
   function closeWaitlist(){ if(dlg.open){ if(dlg.close) dlg.close(); else dlg.removeAttribute("open"); } }
   dlg.addEventListener("close",function(){ document.body.style.overflow=""; if(lastFocus&&lastFocus.focus) lastFocus.focus(); });
   $("#wlClose").addEventListener("click",closeWaitlist);
   dlg.addEventListener("click",function(e){ if(e.target===dlg) closeWaitlist(); });
-  document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&dlg.open) closeWaitlist(); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&dlg.open&&!sending) closeWaitlist(); });
+  dlg.addEventListener("cancel",function(e){ if(sending) e.preventDefault(); });
   $$("[data-open-waitlist]").forEach(function(b){ b.addEventListener("click",openWaitlist); });
   $("#bookCall").addEventListener("click",function(){ if(BOOKING_URL) window.open(BOOKING_URL,"_blank","noopener"); else openWaitlist(); });
 
@@ -989,5 +1309,6 @@ html[dir="rtl"] .modal-head{padding:16px 22px 16px 18px}
   loadSeats();
 })();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.min.js" defer></script>
 </body>
 </html>
