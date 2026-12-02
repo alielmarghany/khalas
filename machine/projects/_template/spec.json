@@ -1,0 +1,24 @@
+{
+  "slug": "my-reel",
+  "title": "short internal title",
+  "style": "cobalt",
+  "voice": {"provider": "elevenlabs", "voice_id": "TX3LPaxmHKxFdv7VOQHJ", "speed": 1.05},
+  "chat_name": "منة",
+  "beats": [
+    {"say": "الجملة اللي بتتقال، بالمصري.", "show": {"type": "title", "text": "الكلام على **الشاشة**", "sub": "سطر صغير تحت"}},
+    {"say": "...", "show": {"type": "chat", "messages": [{"from": "customer", "text": "السعر كام؟"}, {"from": "khalas", "text": "بـ 350 جنيه 👌"}]}},
+    {"say": "...", "show": {"type": "order", "id": "#KHL-1001", "items": [["المنتج", "..."], ["الكمية", "..."]], "total": "350 ج.م", "tag": "جاهز للشحن"}},
+    {"say": "...", "show": {"type": "stat", "big": "400", "text": "مكان للمؤسسين بس"}},
+    {"say": "...", "show": {"type": "list", "title": "اختياري", "items": ["...", "..."], "x": false}},
+    {"say": "اكتب خلّص في الكومنتات...", "show": {"type": "cta", "text": "اكتب في الكومنتات", "keyword": "خلّص", "sub": "..."}}
+  ],
+  "caption": "اكتب «خلّص» في الكومنتات ...",
+  "hashtags": ["#خلص"],
+  "comment_automation": {
+    "keyword": "خلص",
+    "public_replies": ["...", "...", "..."],
+    "dm": "...",
+    "button": "احجز مكانك",
+    "link": "https://khalas-app.vercel.app"
+  }
+}

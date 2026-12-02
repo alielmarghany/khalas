@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>khalas reel scene</title>
+<style>
+@font-face{font-family:Cairo;src:url(assets/cairo-arabic.woff2) format('woff2');font-weight:200 1000;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+@font-face{font-family:Cairo;src:url(assets/cairo-latin.woff2) format('woff2');font-weight:200 1000}
+:root{--cobalt:#2340FF;--cobalt-2:#4A62FF;--deep:#1426B8;--ink:#0A0E1F;--ink-2:#12182F;--tick:#FFC933;--mist:#DDE2F5;--muted:#AEB6D9;--paper:#F3ECDF;--wa:#DCF8C6}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{font-family:Cairo,sans-serif;font-weight:700;position:relative}
+#stage{position:absolute;inset:0;overflow:hidden}
+.layer{position:absolute;inset:0}
+/* ---------- themes ---------- */
+body.cobalt{background:var(--ink);color:#fff}
+body.cobalt #bg{background:radial-gradient(900px 900px at 80% 10%,rgba(35,64,255,.55),transparent 60%),radial-gradient(800px 800px at 10% 95%,rgba(74,98,255,.35),transparent 60%),var(--ink)}
+body.paper{background:var(--paper);color:var(--ink)}
+body.paper #bg{background:
+  repeating-linear-gradient(0deg,rgba(10,14,31,.035) 0 2px,transparent 2px 7px),
+  radial-gradient(1200px 900px at 50% 40%,#FBF6EC,var(--paper))}
+/* ---------- generic blocks ---------- */
+.card{position:absolute;left:80px;right:80px;top:330px;bottom:560px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:34px}
+.big{font-size:104px;line-height:1.2;font-weight:900;letter-spacing:-1px}
+.mid{font-size:64px;line-height:1.35;font-weight:800}
+.small{font-size:44px;line-height:1.45;font-weight:600;opacity:.85}
+.hl{color:var(--tick)}
+body.paper .hl{color:var(--cobalt)}
+.scrap{display:inline-block;padding:18px 38px 26px;background:#fff;color:var(--ink);box-shadow:0 14px 30px rgba(10,14,31,.18)}
+body.paper .scrap{clip-path:polygon(0 6%,4% 0,12% 4%,22% 0,35% 5%,48% 1%,60% 6%,73% 0,86% 4%,100% 1%,98% 30%,100% 62%,97% 100%,84% 95%,70% 100%,55% 95%,40% 100%,26% 96%,12% 100%,0 96%,2% 60%)}
+body.cobalt .scrap{background:var(--cobalt);color:#fff;border-radius:22px}
+.scrap.alt{background:var(--tick);color:var(--ink)}
+.stat{font-size:220px;line-height:1;font-weight:900;color:var(--tick)}
+body.paper .stat{color:var(--cobalt)}
+.list{display:flex;flex-direction:column;gap:26px;align-items:stretch;width:100%}
+.li{display:flex;align-items:center;gap:26px;font-size:56px;font-weight:800;padding:26px 34px;border-radius:24px;text-align:right}
+body.cobalt .li{background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.12)}
+body.paper .li{background:#fff;box-shadow:0 8px 20px rgba(10,14,31,.12)}
+.li .dot{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:36px;background:var(--tick);color:var(--ink)}
+.li.x .dot{background:#FF5A5F;color:#fff}
+.logo{width:230px;height:230px;border-radius:52px}
+.cta-key{font-size:150px;font-weight:900;padding:10px 60px 30px;border-radius:36px;background:var(--tick);color:var(--ink);display:inline-block}
+/* ---------- phone / chat ---------- */
+.phone{position:absolute;left:170px;width:740px;top:285px;height:1010px;border-radius:70px;background:#0B141A;border:14px solid #1d2430;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.45)}
+body.paper .phone{border-color:#fff}
+.phone .bar{height:130px;background:#1F2C34;display:flex;align-items:center;gap:22px;padding:0 34px;color:#E9EDEF}
+.phone .av{width:76px;height:76px;border-radius:50%;background:var(--cobalt);display:grid;place-items:center;font-size:40px;font-weight:900;color:#fff}
+.phone .nm{font-size:38px;font-weight:800;line-height:1.1}
+.phone .st{font-size:26px;font-weight:500;color:#8696A0}
+.phone .feed{position:absolute;top:130px;left:0;right:0;bottom:0;padding:30px 26px;display:flex;flex-direction:column;justify-content:flex-end;gap:20px;
+  background:#0B141A radial-gradient(circle at 20% 20%,rgba(255,255,255,.025) 0 2px,transparent 3px) 0 0/40px 40px}
+.b{max-width:80%;font-size:40px;line-height:1.4;font-weight:600;padding:18px 26px 22px;border-radius:26px;color:#E9EDEF;position:relative;transform-origin:bottom right}
+.b.in{align-self:flex-start;background:#202C33;border-top-right-radius:6px}
+.b.out{align-self:flex-end;background:#005C4B;border-top-left-radius:6px;transform-origin:bottom left}
+.b .who{display:block;font-size:24px;font-weight:800;color:var(--tick);margin-bottom:4px}
+.order{align-self:stretch;background:#fff;color:var(--ink);border-radius:30px;padding:28px 32px;box-shadow:0 0 0 4px var(--cobalt);font-size:36px;line-height:1.5}
+.order .hd{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:38px;margin-bottom:12px}
+.order .id{font-size:28px;color:var(--cobalt);font-weight:800;direction:ltr}
+.order .row{display:flex;justify-content:space-between;border-top:2px dashed #DDE2F5;padding:8px 0;font-weight:700}
+.order .row span:last-child{color:#4A5175;font-weight:600}
+.order .tot{display:flex;justify-content:space-between;font-weight:900;font-size:40px;padding-top:10px;border-top:3px solid var(--ink)}
+.order .tag{display:inline-block;margin-top:14px;background:var(--tick);border-radius:14px;padding:4px 18px;font-size:28px;font-weight:900}
+.demo{position:absolute;left:50%;transform:translateX(-50%);top:1300px;white-space:nowrap;text-align:center;font-size:26px;font-weight:700;opacity:.55}
+/* ---------- captions ---------- */
+#cap{position:absolute;left:70px;right:70px;top:1330px;height:150px;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:0 18px;text-align:center}
+#cap .w{font-size:62px;font-weight:900;line-height:1.25;padding:0 6px;border-radius:12px;-webkit-text-stroke:0}
+body.cobalt #cap .w{color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.55)}
+body.paper #cap .w{color:var(--ink)}
+#cap .w.on{background:var(--tick);color:var(--ink)!important;text-shadow:none}
+body.with-phone #cap{top:1345px;height:140px}
+#wm{position:absolute;left:60px;top:262px;display:flex;align-items:center;gap:14px;font-size:34px;font-weight:900;opacity:.9}
+#wm img{width:58px;height:58px;border-radius:14px}
+#prog{position:absolute;left:0;bottom:0;height:10px;background:var(--tick)}
+body.cover #cap,body.cover #prog{display:none}
+</style>
+</head>
+<body class="cobalt">
+<div id="stage">
+  <div id="bg" class="layer"></div>
+  <div id="scene" class="layer"></div>
+  <div id="wm"><img src="assets/logo-ar.png" alt=""><span>خلّص</span></div>
+  <div id="cap"></div>
+  <div id="prog"></div>
+</div>
+<script src="scene.js"></script>
+</body>
+</html>

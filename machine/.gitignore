@@ -1,0 +1,9 @@
+# keys and personal state never leave this computer
+workspace/.env
+# heavy intermediate files (final.mp4, cover.png and the texts are kept)
+projects/*/out/silent.mp4
+projects/*/out/mix.wav
+projects/*/out/mix-tmp.wav
+projects/*/out/mix-raw.wav
+projects/*/out/stills/
+workspace/check-report.txt
