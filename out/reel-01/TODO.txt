@@ -1,0 +1,2 @@
+- No trending audio added (can't from here). Optional: add a trending Egyptian sound in the IG editor at ~20% volume.
+- Chat/order data is demo data, labeled «بيانات تجريبية» on the card.

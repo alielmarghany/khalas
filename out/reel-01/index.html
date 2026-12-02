@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Khalas Reel 01</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;900&display=swap">
+<style>
+:root{--cobalt:#2447FF;--yellow:#FFD21F;--ink:#0E1330;--white:#fff;--ink2:#171D42;--mut:#9AA3D1}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ink)}
+body{font-family:'Cairo',sans-serif;font-weight:700;color:#fff;position:relative}
+.abs{position:absolute}
+#bg{inset:0;background:radial-gradient(1100px 900px at 50% 40%,#1a2470 0%,var(--ink) 65%)}
+#grid{inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:60px 60px}
+/* caption band (safe zone: y 270-560) */
+.cap{left:60px;right:60px;top:280px;height:270px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:78px;line-height:1.35;text-wrap:balance}
+.cap div{line-height:1.55}
+.cap .hl{display:inline-block;line-height:1.4;margin-top:8px;background:var(--yellow);color:var(--ink);padding:0 18px;border-radius:14px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.cap .y{color:var(--yellow)}
+/* chat */
+#chat{left:90px;width:900px;top:600px;height:900px;background:#0B0F28;border:2px solid rgba(255,255,255,.1);border-radius:44px;overflow:hidden;box-shadow:0 40px 120px -30px rgba(0,0,0,.7)}
+#chatHead{height:120px;background:#121845;display:flex;align-items:center;gap:22px;padding:0 36px;border-bottom:1px solid rgba(255,255,255,.08)}
+.av{width:72px;height:72px;border-radius:50%;background:#2c3577;display:grid;place-items:center;font-size:34px;color:#cfd6ff}
+.who{font-size:34px;line-height:1.2}.who small{display:block;font-size:24px;color:#6fdc8c;font-weight:600}
+#clock{margin-inline-start:auto;font-size:30px;color:var(--mut);direction:ltr}
+#msgs{position:absolute;top:150px;left:36px;right:36px}
+.b{position:absolute;right:0;max-width:640px;padding:20px 30px;border-radius:30px 30px 30px 10px;background:#232B66;font-size:44px;line-height:1.45;white-space:nowrap;transform-origin:right top}
+.b.lat{direction:ltr;font-family:'Cairo',sans-serif}
+.b.bot{right:auto;left:0;background:var(--cobalt);border-radius:30px 30px 10px 30px;transform-origin:left top;white-space:normal;width:640px}
+.b.bot .tag{display:block;font-size:24px;color:var(--yellow);font-weight:700}
+.b .t{display:block;font-size:20px;color:var(--mut);font-weight:600;text-align:left;direction:ltr;margin-top:2px}
+/* order card */
+#card{left:130px;width:820px;top:640px;background:#fff;color:var(--ink);border-radius:40px;padding:44px 48px 40px;box-shadow:0 50px 140px -30px rgba(36,71,255,.75)}
+#card .top{display:flex;align-items:center;justify-content:space-between}
+#card .ttl{font-size:46px;font-weight:900}
+#card .id{direction:ltr;font-size:30px;color:#5a6290;font-weight:700}
+.row{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:2px dashed #E1E5F5;font-size:38px}
+.row .k{color:#5a6290;font-weight:600}
+.row .v{font-weight:800}
+.miss{color:#E2402B}
+#status{margin-top:28px;border-radius:22px;padding:18px 26px;font-size:38px;font-weight:900;text-align:center}
+.demo{position:absolute;top:-26px;left:40px;background:var(--yellow);color:var(--ink);font-size:24px;font-weight:900;padding:6px 18px;border-radius:999px}
+.ai{display:inline-flex;align-items:center;gap:10px;background:#EEF1FF;color:var(--cobalt);font-size:26px;font-weight:900;padding:6px 18px;border-radius:999px}
+/* khalas button / sweep */
+#btn{left:50%;top:1330px;transform:translateX(-50%);background:var(--yellow);color:var(--ink);font-size:52px;font-weight:900;padding:18px 60px;border-radius:999px;box-shadow:0 0 0 0 rgba(255,210,31,.6)}
+/* CTA */
+#cta{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:330px;text-align:center;background:var(--cobalt)}
+#cta .logo{font-size:190px;font-weight:900;line-height:1.2}
+#cta .logo .tick{color:var(--yellow)}
+#cta .tag{font-size:72px;font-weight:900;margin-top:4px}
+#cta .seats{margin-top:60px;background:var(--ink);border-radius:28px;padding:22px 44px;font-size:50px}
+#cta .seats b{color:var(--yellow);font-weight:900}
+#cta .go{margin-top:40px;background:var(--yellow);color:var(--ink);border-radius:999px;padding:22px 56px;font-size:54px;font-weight:900}
+#cta .sm{margin-top:34px;font-size:36px;color:#DDE3FF;font-weight:700}
+#flash{inset:0;background:#fff;pointer-events:none}
+#prog{left:0;top:0;height:8px;background:var(--yellow)}
+</style>
+</head>
+<body>
+<div id="bg" class="abs"></div><div id="grid" class="abs"></div>
+
+<div id="chat" class="abs">
+  <div id="chatHead"><div class="av">ع</div><div class="who">عميلة جديدة<small>online · WhatsApp</small></div><div id="clock">2:47 AM</div></div>
+  <div id="msgs">
+    <div class="b" id="m1">عايزة 2 أسود L<span class="t">2:47</span></div>
+    <div class="b lat" id="m2">3ayez wa7ed azra2 kman<span class="t">2:47</span></div>
+    <div class="b" id="m3">العنوان المعادي 🙏<span class="t">2:48</span></div>
+    <div class="b" id="m4">هو الشحن بكام؟؟<span class="t">2:48</span></div>
+    <div class="b bot" id="m5"><span class="tag">✦ خلّص AI</span>تمام يا فندم 🤍 الأزرق مقاس كام؟ وابعتيلي العنوان بالتفصيل ورقم الموبايل</div>
+    <div class="b" id="m6">M · شارع 9 عمارة 12 ✅<span class="t">2:49</span></div>
+  </div>
+</div>
+
+<div id="btn" class="abs">✦ خلّص</div>
+
+<div id="card" class="abs">
+  <span class="demo">بيانات تجريبية</span>
+  <div class="top"><div class="ttl">أوردر جديد</div><div class="id">#KHL-1043</div></div>
+  <div style="margin-top:14px"><span class="ai">✦ من 4 رسايل لأوردر واحد</span></div>
+  <div class="row"><span class="k">المنتج</span><span class="v">2 أسود · مقاس L</span></div>
+  <div class="row"><span class="k">+</span><span class="v" id="blue">1 أزرق · <span class="miss">المقاس ناقص؟</span></span></div>
+  <div class="row"><span class="k">العنوان</span><span class="v" id="addr">المعادي · <span class="miss">ناقص التفاصيل</span></span></div>
+  <div class="row" style="border:0"><span class="k">المنصة</span><span class="v">واتساب</span></div>
+  <div id="status">مستني بيانات من العميلة…</div>
+</div>
+
+<div id="cap" class="abs cap"></div>
+
+<div id="cta" class="abs">
+  <div class="logo">خلّص<span class="tick">.</span></div>
+  <div class="tag">الأوردر يخلص نفسه.</div>
+  <div class="seats"><b>400</b> مكان بس للسيلرز المؤسسين</div>
+  <div class="go">احجز مكانك بـ 99 جنيه</div>
+  <div class="sm">اللينك في البايو 👆</div>
+  <div class="sm" style="margin-top:44px;font-size:44px;color:#FFD21F;font-weight:900">منشن سيلر غرقان في الشات 👇</div>
+</div>
+<div id="flash" class="abs"></div>
+<div id="prog" class="abs"></div>
+
+<script>
+const DUR=17;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const lin=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const back=x=>{const c=1.70158,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const caps=[
+ [0,3.4,'الأوردر ده<br><span class="hl">كان هيضيع منك 👀</span>'],
+ [3.4,6.2,'4 رسايل… عربي وفرانكو<br><span class="y">وانت نايم 😴</span>'],
+ [6.2,9.6,'<span class="hl">خلّص</span> فهم الشات<br>وبنى الأوردر لوحده'],
+ [9.6,13,'وفي حاجة ناقصة؟<br><span class="y">بيسأل العميلة بنفسه</span>'],
+];
+let lastCap=-1;
+function bubble(id,t0,y,t,hideAt){
+  const e=$(id),p=lin(t,t0,t0+.28);
+  e.style.top=y+'px';
+  let s=p<=0?0:back(p);
+  let o=p>0?1:0;
+  if(hideAt!==undefined){const h=lin(t,hideAt,hideAt+.45);o*=1-h;s*=1-.5*h;e.style.filter=`blur(${h*6}px)`;e.style.translate=`0 ${h*260}px`}
+  e.style.opacity=o;e.style.transform=`scale(${s})`;
+}
+window.render=function(t){
+  // captions
+  let ci=caps.findIndex(c=>t>=c[0]&&t<c[1]);
+  const cap=$('cap');
+  if(ci!==lastCap){cap.innerHTML=ci>=0?'<div>'+caps[ci][2]+'</div>':'';lastCap=ci}
+  if(ci>=0){const p=ci===0?1:lin(t,caps[ci][0],caps[ci][0]+.25);cap.style.opacity=p;cap.style.transform=`translateY(${(1-eo(p))*40}px) scale(${.92+.08*eo(p)})`}
+  else cap.style.opacity=0;
+  // hook shake for first second
+  const sh=0;
+  if(ci===0){cap.style.transform=`scale(${1+.06*Math.max(0,1-t/.5)*Math.cos(t*20)})`}
+  // chat
+  const chat=$('chat');
+  const chatIn=1;
+  chat.style.opacity=t<13?chatIn:1-lin(t,13,13.3);
+  chat.style.transform=`translateY(${(1-chatIn)*120}px) translateX(${sh}px)`;
+  // phase 1: messages pop fast (start at 0.15)
+  const sweep=6.3;
+  bubble('m1',-.3,0,t,sweep);
+  bubble('m2',.75,130,t,sweep+.06);
+  bubble('m3',1.35,260,t,sweep+.12);
+  bubble('m4',1.95,390,t,sweep+.18);
+  // clock tick
+  $('clock').textContent=t<3.4?'2:47 AM':'2:48 AM';
+  $('clock').style.color=(t>3.4&&t<6.2)?'#FFD21F':'#9AA3D1';
+  $('clock').style.fontSize=(t>3.4&&t<6.2)?'38px':'30px';
+  // phase 4 bot reply + customer reply (chat comes back up under card? -> card shrinks up)
+  bubble('m5',9.75,0,t);
+  bubble('m6',11.0,280,t);
+  // khalas button
+  const btn=$('btn');
+  const bIn=eo(lin(t,4.8,5.1)), bOut=lin(t,6.3,6.5);
+  const pulse=t>5.1&&t<6.3?1+.06*Math.sin((t-5.1)*14):1;
+  btn.style.opacity=bIn*(1-bOut);
+  btn.style.transform=`translateX(-50%) scale(${(.6+.4*bIn)*pulse*(1-.3*bOut)})`;
+  btn.style.boxShadow=`0 0 0 ${t>5.1&&t<6.3?((t-5.1)*40)%40:0}px rgba(255,210,31,${t>5.1&&t<6.3?.5-(((t-5.1)*40)%40)/80:0})`;
+  // tap flash
+  $('flash').style.opacity=t>6.25&&t<6.6?.35*(1-lin(t,6.25,6.6)):0;
+  // card: in at 6.7, at 9.6 moves up & shrinks so chat shows below
+  const card=$('card');
+  const cIn=back(lin(t,6.7,7.15));
+  const up=eo(lin(t,9.6,10.0));
+  const fill=lin(t,11.6,11.9);
+  card.style.opacity=(t>6.7?1:0)*(1-lin(t,13,13.3));
+  card.style.transform=`translateY(${(1-cIn)*300 - up*0}px) scale(${(.7+.3*cIn)*(1-.0*up)})`;
+  // when bot talks, push card down below chat messages? keep card, hide m bubbles? -> card slides down to bottom area
+  card.style.top=(640+up*545)+'px';
+  card.style.scale=1-.42*up;
+  card.style.transformOrigin='center top';
+  // fill missing fields
+  if(t>=11.6){$('blue').innerHTML='1 أزرق · مقاس M';$('addr').innerHTML='المعادي · ش 9 عمارة 12'}
+  else{$('blue').innerHTML='1 أزرق · <span class="miss">المقاس ناقص؟</span>';$('addr').innerHTML='المعادي · <span class="miss">ناقص التفاصيل</span>'}
+  const st=$('status');
+  if(t>=11.9){st.textContent='✓ جاهز للشحن';st.style.background='#16A34A';st.style.color='#fff';st.style.transform=`scale(${1+.12*(1-lin(t,11.9,12.3))})`}
+  else{st.textContent='مستني بيانات من العميلة…';st.style.background='#FFF4C2';st.style.color='#7a5b00';st.style.transform='none'}
+  // chat background during card phase: dim
+  chat.style.filter=(t>6.5&&t<9.6)?`brightness(${1-.5*lin(t,6.5,6.8)})`:'none';
+  // CTA
+  const cta=$('cta');const ci2=eo(lin(t,13.1,13.5));
+  cta.style.opacity=ci2;cta.style.transform=`scale(${1.15-.15*ci2})`;
+  const kids=cta.children;for(let i=0;i<kids.length;i++){const p=eo(lin(t,13.3+i*.22,13.6+i*.22));kids[i].style.opacity=p;kids[i].style.transform=`translateY(${(1-p)*50}px)`}
+  if(t>14.6){kids[3].style.transform=`scale(${1+.04*Math.sin((t-14.6)*7)})`}
+  $('prog').style.width=(t/DUR*1080)+'px';
+};
+window.ready=document.fonts.ready.then(()=>{render(0);return true});
+// autoplay for preview
+if(!location.search.includes('static')){let s=performance.now();(function loop(){const t=((performance.now()-s)/1000)%DUR;render(t);requestAnimationFrame(loop)})()}
+</script>
+</body>
+</html>

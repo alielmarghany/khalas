@@ -1,0 +1,5 @@
+{"n":"reel-01","score":82,"rounds":2,"pass":true,
+ "round_scores":[76,82],
+ "fixes":["Hook visible on frame 1 (no fade-in) + cover frame = hook","Added share/tag prompt on end card and caption ('منشن سيلر غرقان في الشات')","Tightened beats so every 3s has a new visual change"],
+ "method":"text-based virality-predictor rubric (Higgsfield video tool not available)",
+ "time":"2026-12-02T18:06:27Z"}
