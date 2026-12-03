@@ -35,7 +35,7 @@ def load_env():
 
 
 # ---------------------------------------------------------------- voice
-def voiceover(spec, out: Path, draft: bool):
+def voiceover(spec, out: Path, draft: bool, preview: bool = False):
     """Returns (chars, starts, ends) aligned to the joined script text."""
     text = " ".join(b["say"].strip() for b in spec["beats"])
     v = spec.get("voice", {})
@@ -47,7 +47,9 @@ def voiceover(spec, out: Path, draft: bool):
     cache = out / "alignment.json"
     mp3 = out / "voice.mp3"
 
-    if draft or v.get("provider") == "none":
+    if v.get("provider") == "recording" and not draft:
+        return recording(spec, out, text)  # free, so previews use the real timing too
+    if draft or preview or v.get("provider") == "none":
         # ~13 characters a second for fast Egyptian Arabic; no audio.
         chars, starts, ends, t = [], [], [], 0.25
         for ch in text:
@@ -82,6 +84,57 @@ def voiceover(spec, out: Path, draft: bool):
     a = res.get("normalized_alignment") or res["alignment"]
     cache.write_text(json.dumps({"key": key, "alignment": res["alignment"]}, ensure_ascii=False))
     a = res["alignment"]
+    return text, a["characters"], a["character_start_times_seconds"], a["character_end_times_seconds"]
+
+
+# Polishing chain for a voice Ali records himself (phone memo, WhatsApp voice note, any format).
+POLISH = ("highpass=f=75,lowpass=f=14000,"
+          "afftdn=nf=-28:tn=1,"                                   # learn the room noise and remove it
+          "equalizer=f=250:t=q:w=1.2:g=-2,"                       # less boxy / muddy
+          "equalizer=f=3200:t=q:w=1.0:g=2.5,"                     # clearer words
+          "deesser=i=0.35,"
+          "acompressor=threshold=-22dB:ratio=3:attack=4:release=90:makeup=3,"
+          "alimiter=limit=0.9:level=false")
+TIGHTEN = ("silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.08:"
+           "stop_periods=-1:stop_duration=0.4:stop_threshold=-42dB:stop_silence=0.28")  # long pauses → 0.28 s
+
+
+def recording(spec, out: Path, text):
+    v = spec["voice"]
+    src = (out.parent / v["file"]).resolve()
+    if not src.exists():
+        sys.exit(f"Recording not found: {src}. Put the file in the project folder and set voice.file to its name.")
+    chain = POLISH + ("," + TIGHTEN if v.get("tighten", True) else "")
+    if v.get("speed_up"):  # e.g. 1.08 to talk a little faster without changing pitch
+        chain += f",atempo={float(v['speed_up']):.3f}"
+    key = hashlib.sha1(src.read_bytes() + json.dumps([text, chain, v.get("speed_up")], ensure_ascii=False).encode()).hexdigest()[:16]
+    cache, mp3 = out / "alignment.json", out / "voice.mp3"
+    if cache.exists() and mp3.exists():
+        c = json.loads(cache.read_text())
+        if c.get("key") == key:
+            log("voice: your recording, already polished and timed")
+            a = c["alignment"]
+            return text, a["characters"], a["character_start_times_seconds"], a["character_end_times_seconds"]
+    peak = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(src), "-af", "volumedetect", "-f", "null", "-"], capture_output=True, text=True).stderr
+    if "max_volume: 0.0 dB" in peak:
+        log("warning: the recording clips (too loud). Record a little further from the phone next time.")
+    log("voice: polishing your recording (noise, EQ, de-ess, compression, tighter pauses)")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-af", chain + ",loudnorm=I=-16:TP=-1.5:LRA=7",
+                    "-ac", "1", "-ar", "44100", "-b:a", "192k", str(mp3)], check=True)
+    log("voice: timing every word to the script (ElevenLabs forced alignment)")
+    r = subprocess.run(["curl", "-sS", "--fail-with-body", "https://api.elevenlabs.io/v1/forced-alignment",
+                        "-H", "xi-api-key: " + os.environ.get("ELEVENLABS_API_KEY", "proxy-injected"),
+                        "-F", f"file=@{mp3}", "--form-string", f"text={text}"], capture_output=True, text=True)
+    if r.returncode:
+        sys.exit("Word timing failed: " + (r.stdout or r.stderr)[:300])
+    res = json.loads(r.stdout)
+    chars = [c["text"] for c in res["characters"]]
+    a = {"characters": chars, "character_start_times_seconds": [c["start"] for c in res["characters"]],
+         "character_end_times_seconds": [c["end"] for c in res["characters"]]}
+    loss = res.get("loss", 0)
+    if loss > 1.0:
+        log(f"warning: the recording does not match the script well (loss {loss:.2f}). Did you read it word for word?")
+    cache.write_text(json.dumps({"key": key, "alignment": a, "loss": loss}, ensure_ascii=False))
     return text, a["characters"], a["character_start_times_seconds"], a["character_end_times_seconds"]
 
 
@@ -282,7 +335,7 @@ def main():
     out = proj / "out"; out.mkdir(exist_ok=True)
     t_start = time.time()
 
-    text, chars, starts, ends = voiceover(spec, out, draft or stills_only)
+    text, chars, starts, ends = voiceover(spec, out, draft, preview=stills_only)
     tl = timeline(spec, text, chars, starts, ends)
     (out / "timeline.json").write_text(json.dumps(tl, ensure_ascii=False, indent=1), encoding="utf-8")
     log(f"timeline: {len(tl['beats'])} beats, {tl['duration']:.1f}s")
@@ -312,7 +365,7 @@ def main():
     (out / "stills" / f"t{float(cover_t):.1f}.png").replace(out / "cover.png")
     lufs = loudness(out / "final.mp4")
     build = {"slug": spec["slug"], "duration": tl["duration"], "lufs": round(lufs, 1),
-             "voice": "draft (silent)" if draft else "elevenlabs", "safe_zone": "ok" if safe.returncode == 0 else "PROBLEMS",
+             "voice": "draft (silent)" if draft else spec.get("voice", {}).get("provider", "elevenlabs"), "safe_zone": "ok" if safe.returncode == 0 else "PROBLEMS",
              "built": time.strftime("%Y-%m-%d %H:%M"), "seconds_to_build": round(time.time() - t_start)}
     (out / "build.json").write_text(json.dumps(build, indent=2) + "\n")
     if not draft:

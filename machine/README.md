@@ -43,6 +43,16 @@ python3 machine/post.py list
 
 Needs Python 3 with numpy + pillow, Node 18+, Playwright with Chromium, and FFmpeg.
 
+## Your own voice
+
+Record the script yourself and the machine polishes it and times every caption to it:
+1. Read the `say` lines in order, word for word (a phone voice memo or a WhatsApp voice note is fine).
+2. Put the file in the project folder and set `"voice": {"provider": "recording", "file": "my-voice.m4a"}`.
+3. `python3 machine/make.py machine/projects/<slug>`. It removes background noise, evens the tone (EQ, de-ess,
+   compression), shortens long pauses to 0.28 s, sets the level, then aligns every word to the script with
+   ElevenLabs forced alignment (no voice credits). Options: `"tighten": false` keeps your pauses,
+   `"speed_up": 1.08` talks a little faster without changing pitch.
+
 ## Keys and connections
 
 | What | Where it goes | Needed for |

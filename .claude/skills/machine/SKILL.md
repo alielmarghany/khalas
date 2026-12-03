@@ -50,6 +50,10 @@ c. **STOP. Ask Ali which ideas to make.** Do nothing more until he answers.
   under the voice, sets −14 LUFS, makes `cover.png`, `caption.txt` and `comment-automation.md`, checks the safe zone,
   and adds the reel to the queue `machine/workspace/queue.json`.
 - If the safe-zone check reports problems, shorten the text and rebuild.
+- If Ali records the voice himself: send him the `say` lines as one numbered script to read word for word,
+  save his upload in the project folder, set `voice` to `{"provider": "recording", "file": "<name>"}` and build.
+  The polish and the word timing cost no voice credits. If the build warns that the recording does not match
+  the script, compare and fix `say` to what he actually said (if the meaning is unchanged), then rebuild.
 - ElevenLabs free plan: about 10,000 characters a month. Check `out/build.json` and say how much one reel used.
   If credits run out, build with `--draft` and tell Ali.
 
