@@ -46,12 +46,13 @@ def log(line):
 
 
 def graph(path, params, method="POST"):
-    params = {**params, "access_token": os.environ["IG_TOKEN"]}
+    # The token goes in a header: in the cloud session the proxy injects the real one.
+    hdr = {"Authorization": "Bearer " + os.environ.get("IG_TOKEN", "proxy-injected")}
     data = urllib.parse.urlencode(params).encode()
     if method == "GET":
-        req = urllib.request.Request(f"{GRAPH}/{path}?{data.decode()}")
+        req = urllib.request.Request(f"{GRAPH}/{path}?{data.decode()}", headers=hdr)
     else:
-        req = urllib.request.Request(f"{GRAPH}/{path}", data=data, method="POST")
+        req = urllib.request.Request(f"{GRAPH}/{path}", data=data, method="POST", headers=hdr)
     try:
         with urllib.request.urlopen(req, timeout=120) as r:
             return json.load(r)
@@ -100,7 +101,7 @@ def main():
                 it["status"] = "approved"; log(f"approved #{it['id']} {it['title']}")
         save(d)
     elif a[0] == "publish":
-        for k in ("IG_TOKEN", "IG_USER_ID", "PUBLIC_BASE_URL"):
+        for k in ("IG_USER_ID", "PUBLIC_BASE_URL"):
             if not os.environ.get(k):
                 sys.exit(f"Missing {k} in machine/workspace/.env. Nothing was posted. Use 'checklist <id>' to post by hand.")
         trial = "--trial" in a

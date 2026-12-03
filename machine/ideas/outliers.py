@@ -30,17 +30,17 @@ def load_env():
 
 
 def fetch():
-    token, me = os.environ.get("IG_TOKEN"), os.environ.get("IG_USER_ID")
-    if not (token and me):
-        sys.exit("fetch needs IG_TOKEN and IG_USER_ID in machine/workspace/.env (see machine/README.md, 'Instagram').")
+    token, me = os.environ.get("IG_TOKEN", "proxy-injected"), os.environ.get("IG_USER_ID")
+    if not me:
+        sys.exit("fetch needs IG_USER_ID in machine/workspace/.env, and the Instagram token (see machine/README.md, 'Instagram').")
     names = [l.strip().lstrip("@") for l in (WS / "watchlist.txt").read_text().splitlines() if l.strip() and not l.startswith("#")]
     rows = []
     for name in names:
         fields = (f"business_discovery.username({name}){{username,followers_count,"
                   "media.limit(50){caption,media_product_type,like_count,comments_count,permalink,timestamp}}")
-        url = f"https://graph.facebook.com/v21.0/{me}?" + urllib.parse.urlencode({"fields": fields, "access_token": token})
+        url = f"https://graph.facebook.com/v21.0/{me}?" + urllib.parse.urlencode({"fields": fields})
         try:
-            with urllib.request.urlopen(url, timeout=60) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"Authorization": "Bearer " + token}), timeout=60) as r:
                 bd = json.load(r)["business_discovery"]
         except Exception as e:  # private, personal account or a typo
             print(f"skip @{name}: {e}")

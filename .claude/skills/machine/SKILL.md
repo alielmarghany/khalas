@@ -22,7 +22,7 @@ You stay inside the rules there: Egyptian Arabic, only the facts listed, no inve
 ## The daily run
 
 ### 1. Ideas
-a. Outliers. If `machine/workspace/.env` has `IG_TOKEN`, run `python3 machine/ideas/outliers.py fetch`.
+a. Outliers. If `IG_USER_ID` is set in `machine/workspace/.env` (the token is in .env locally, or injected by the cloud proxy), run `python3 machine/ideas/outliers.py fetch`.
    Otherwise, if Ali gave a CSV (account,url,views,date,caption), run `python3 machine/ideas/outliers.py rank <file>`.
    If neither, skip outliers and say so in one line.
 b. Propose **5 ideas** as a numbered list. For each: the pillar (from voice.md), the hook in Egyptian Arabic,
@@ -59,7 +59,7 @@ Show a short table: queue id, title, length, score, and the paths to `final.mp4`
 
 ### 5. Post
 - `python3 machine/post.py approve <ids>` for exactly the ids Ali named.
-- If `IG_TOKEN`, `IG_USER_ID` and `PUBLIC_BASE_URL` are set: `python3 machine/post.py publish` (add `--trial` if he said trial reel).
+- If `IG_USER_ID` and `PUBLIC_BASE_URL` are set (and the token is available): `python3 machine/post.py publish` (add `--trial` if he said trial reel).
   The final.mp4 must already be reachable at the public URL, so commit and push it (and wait for the deploy) first.
   It stops at the first error; report it and do not retry blindly.
 - Otherwise run `python3 machine/post.py checklist <id>` and hand Ali the checklist.
