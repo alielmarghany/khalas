@@ -268,8 +268,9 @@ section{padding:104px 0}
 .plan{border:1px solid var(--mist);border-radius:22px;padding:28px 22px 24px;display:flex;flex-direction:column;background:var(--paper);position:relative;transition:transform .25s,box-shadow .25s}
 .plan:hover{transform:translateY(-4px);box-shadow:0 30px 50px -30px rgba(10,14,31,.35)}
 .plan .pname{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.02em;margin-bottom:2px;direction:ltr;text-align:start}
-.plan .tag{color:var(--muted);font-size:14px;margin-bottom:14px;min-height:46px}
-.plan .cheap{align-self:flex-start;background:#DFF7E8;color:#0B7A3B;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:14px}
+.plan .tag{color:var(--muted);font-size:14px;margin-bottom:10px;min-height:46px}
+.plan .cheap{display:block;font-size:12.5px;font-weight:600;color:#0B7A3B;margin:-10px 0 16px}
+.plan.hot .cheap{color:#7BE3A6}
 .plan .cheap.none{visibility:hidden}
 .plan .price{display:flex;align-items:baseline;gap:8px;margin-bottom:2px;flex-wrap:wrap}
 .plan .price b{font-family:var(--display);font-weight:800;font-size:42px;letter-spacing:-.03em;line-height:1.1;direction:ltr}
@@ -478,8 +479,8 @@ html[dir="rtl"] .ltr-in{text-align:right}
       <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="القائمة"><span></span></button>
       <ul class="nav-links" id="navlinks">
         <li><a href="#process" data-i18n="nav.how">إزاي بيشتغل</a></li>
-        <li><a href="#about" data-i18n="nav.about">عننا</a></li>
         <li><a href="#features" data-i18n="nav.features">المميزات</a></li>
+        <li><a href="#about" data-i18n="nav.about">عننا</a></li>
         <li><a href="#pricing" data-i18n="nav.pricing">الأسعار</a></li>
         <li class="menu-lang"><button class="lang js-lang" type="button"><span class="ltr">EN</span></button></li>
       </ul>
@@ -933,8 +934,7 @@ html[dir="rtl"] .ltr-in{text-align:right}
         return '<li><svg width="14" height="14" aria-hidden="true"><use href="#tick"/></svg><span>'+t+(soon?'<em>'+L.soon+'</em>':'')+'</span></li>'; }).join("");
       return '<div class="plan'+(p.hot?' hot':'')+'">'+(p.hot?'<span class="badge">'+L.hot+'</span>':'')+
         '<div class="pname">'+p.name+'</div><div class="tag">'+L.tag[p.id]+'</div>'+
-        '<span class="cheap">'+badge+'</span>'+
-        '<div class="was">'+(yearly?'<s>'+fmt(p.m)+'</s>':'')+'</div><div class="price">'+price+'</div><div class="billed">'+billed+'</div>'+
+        '<div class="was">'+(yearly?'<s>'+fmt(p.m)+'</s>':'')+'</div><div class="price">'+price+'</div><div class="billed">'+billed+'</div><span class="cheap">'+badge+'</span>'+
         '<div class="msgs"><b><span class="ltr">'+fmt(p.msgs)+'</span> '+L.msgs+'</b><small>'+(p.m===0?'&nbsp;':'<span class="ltr">'+per+'</span> '+L.perMsg)+'</small></div>'+
         '<button class="btn '+(p.hot?'btn-primary':'btn-ghost')+'" type="button" data-plan-cta="'+p.id+'">'+(p.id==="free"?L.cta.free:L.cta.other)+'</button>'+
         '<div class="fhead">'+L.head[p.id]+'</div><ul>'+feats+'</ul></div>';
