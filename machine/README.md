@@ -63,4 +63,7 @@ Record the script yourself and the machine polishes it and times every caption t
 | ManyChat | set up by hand from `comment-automation.md` | The "comment خلص, get the link" DM. |
 
 Music: a soft procedural bed is generated for every reel, so there is nothing to license.
-Put your own licensed track in the project folder and set `"music": "track.mp3"` to use it instead.
+For energy, put a track you may use in the project folder and set `"music": "music.mp3"`, plus optionally
+`"music_level"` (default 0.45, 0.6 = energetic), `"music_duck"` (how much it dips under the voice, default 0.6)
+and `"music_start"` (seconds to skip). CC0 tracks: search api.openverse.org with `license=cc0`, and keep a
+`MUSIC-CREDIT.txt` next to it.

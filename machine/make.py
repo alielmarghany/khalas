@@ -229,6 +229,8 @@ def mix(spec, tl, out: Path):
         vo[:len(v)] = v
     if spec.get("music"):
         m = read_audio((out.parent / spec["music"]).resolve())
+        m = m[int(float(spec.get("music_start", 0)) * SR):]
+        m = m / (np.sqrt(np.mean(m ** 2)) + 1e-9) * 0.18  # same level whatever the track's mastering
         m = np.tile(m, int(np.ceil(n / max(1, len(m)))))[:n]
     else:
         m = music_bed(n)
@@ -236,7 +238,10 @@ def mix(spec, tl, out: Path):
     env = np.convolve(np.abs(vo), np.ones(int(0.15 * SR)) / int(0.15 * SR), mode="same")
     duck = 1 - 0.6 * np.clip(env / (env.max() + 1e-9) * 4, 0, 1)
     fade = np.minimum(1, np.minimum(np.arange(n) / (0.3 * SR), (n - np.arange(n)) / (0.8 * SR)))
-    bus = vo * 1.0 + m * 0.16 * duck * fade
+    # music_level: built-in bed default 0.16; a music file is normalised first, default 0.45 (0.6+ = more energy)
+    level = float(spec.get("music_level", 0.45 if spec.get("music") else 0.16))
+    duck = 1 - float(spec.get("music_duck", 0.6)) * (1 - duck) / 0.6
+    bus = vo * 1.0 + m * level * duck * fade
     pops, swooshes = sfx_times(spec, tl)
     for times, snd, g in ((pops, pop_sound(), 0.5), (swooshes, swoosh_sound(), 0.35)):
         for tt in times:
