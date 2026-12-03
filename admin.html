@@ -378,7 +378,7 @@ dl.kv a:hover{text-decoration:underline}
           <table>
             <thead><tr>
               <th>Seller</th><th>Plan</th><th class="hide-s">Channels</th><th class="r">Orders 30d</th><th class="r hide-s">Sales 30d</th>
-              <th class="hide-m">This month</th><th class="hide-m">Last active</th><th class="hide-s">Bot</th>
+              <th class="hide-m">AI msgs this month</th><th class="hide-m">Last active</th><th class="hide-s">Bot</th>
             </tr></thead>
             <tbody id="slRows"></tbody>
           </table>
@@ -454,7 +454,7 @@ dl.kv a:hover{text-decoration:underline}
   var SB_KEY="sb_publishable_IbyNNuowPDbHohst4YNn0w_vkNx2bqH";
   var BUCKET="payment-proofs";
   var SU_COLS="id,created_at,status,business_name,owner_name,activity,city,mobile,email,instagram,plan,instapay_from,amount,proof_path,lang,review_note,reviewed_at,user_id";
-  var PLAN_PRICE={starter:599,growth:999,scale:1799,enterprise:0};
+  var PLAN_PRICE={free:0,starter:999,growth:2499,pro:3999,scale:3999,enterprise:0};
   var STATUS_LABEL={new:"New",needs_review:"Needs review",confirmed:"Confirmed",shipped:"Shipped",delivered:"Delivered",cancelled:"Cancelled"};
   var CH_LABEL={whatsapp:"WhatsApp",instagram:"Instagram",messenger:"Messenger",test:"Test chat",import:"Imported",other:"Other"};
   var TITLES={home:"Home",signups:"Sign-ups",sellers:"Sellers",orders:"Orders",analytics:"Analytics"};
@@ -698,7 +698,7 @@ dl.kv a:hover{text-decoration:underline}
     hbars($("#anChannel"),Object.keys(ch).sort(function(a,b){return ch[b]-ch[a]}).map(function(c){return {k:CH_LABEL[c]||c,v:ch[c],muted:c==="test"}}),fmtN,{share:chT});
     hbars($("#anGov"),(ov.by_gov||[]).map(function(g){return {k:g.name,v:g.orders}}));
     var pl=ov.by_plan||{};
-    hbars($("#anPlans"),["starter","growth","scale","enterprise"].filter(function(p){return pl[p]}).map(function(p){return {k:p[0].toUpperCase()+p.slice(1)+" · "+fmtEGP(PLAN_PRICE[p])+"/mo",v:pl[p]}}));
+    hbars($("#anPlans"),["free","starter","growth","pro","scale","enterprise"].filter(function(p){return pl[p]}).map(function(p){return {k:p[0].toUpperCase()+p.slice(1)+" · "+fmtEGP(PLAN_PRICE[p])+"/mo",v:pl[p]}}));
     $("#anPlanNote").textContent="Plan value: "+fmtEGP(k.plan_value)+" a month. Founding sellers don't pay until launch, so this isn't revenue yet.";
     hbars($("#anTop"),(ov.top_sellers||[]).map(function(t){return {k:t.name||"Unnamed seller",v:t.gmv}}),fmtEGP);
     var f=ov.funnel, top=Math.max(f.signups,f.approved,f.connected,f.ordering,1);
@@ -780,7 +780,7 @@ dl.kv a:hover{text-decoration:underline}
       var a=$("#dProofOpen"); a.href=u; a.classList.remove("hidden");
     });
   }
-  function planOpts(sel){ return ["starter","growth","scale","enterprise"].map(function(p){ return '<option value="'+p+'"'+(p===sel?" selected":"")+'>'+p[0].toUpperCase()+p.slice(1)+'</option>'; }).join(""); }
+  function planOpts(sel){ return ["free","starter","growth","pro","enterprise"].concat(sel==="scale"?["scale"]:[]).map(function(p){ return '<option value="'+p+'"'+(p===sel?" selected":"")+'>'+p[0].toUpperCase()+p.slice(1)+'</option>'; }).join(""); }
   function act(promise,msg){
     $$("#dFoot button, #dFoot input, #dFoot select").forEach(function(b){b.disabled=true});
     return promise.then(function(r){ if(r.error) throw r.error; toast(msg); return loadAll(); })
@@ -801,13 +801,13 @@ dl.kv a:hover{text-decoration:underline}
       return !q || [x.business_name,x.email,x.mobile].join(" ").toLowerCase().indexOf(q)>=0;
     });
     $("#slRows").innerHTML=list.map(function(x){
-      var used=x.orders_this_month||0, cap=x.order_cap||0, pc=cap?Math.min(100,used/cap*100):0;
+      var used=x.messages_this_month||0, cap=x.message_cap||0, pc=cap?Math.min(100,used/cap*100):0;
       return '<tr data-id="'+esc(x.id)+'"><td><div class="biz">'+nm(sellerName(x))+(x.needs_human?' <span class="pill pending" title="Chats waiting for a human">'+x.needs_human+' waiting</span>':'')+'</div><div class="small">'+esc(x.email||"")+'</div></td>'+
         '<td><span class="plan">'+esc(x.plan)+'</span></td>'+
         '<td class="hide-s">'+chIcons(x.whatsapp,x.instagram)+'</td>'+
         '<td class="r num">'+fmtN(x.orders_30d)+'</td>'+
         '<td class="r num hide-s">'+fmtEGP(x.gmv_30d)+'</td>'+
-        '<td class="hide-m"><div class="usage"><span class="small num">'+fmtN(used)+' / '+fmtN(cap)+' orders</span><div class="track"><div class="fill'+(pc>=80?" hot":"")+'" style="width:'+pc+'%"></div></div></div></td>'+
+        '<td class="hide-m"><div class="usage"><span class="small num">'+fmtN(used)+(cap?' / '+fmtN(cap):'')+' msgs</span><div class="track"><div class="fill'+(pc>=80?" hot":"")+'" style="width:'+pc+'%"></div></div></div></td>'+
         '<td class="hide-m small">'+esc(ago(x.last_activity))+'</td>'+
         '<td class="hide-s">'+(x.bot_enabled?pill("on","On"):pill("off","Off"))+'</td></tr>';
     }).join("");
@@ -830,7 +830,7 @@ dl.kv a:hover{text-decoration:underline}
       if(x.mobile) kv.push(["Mobile",'<a href="https://wa.me/20'+esc(x.mobile.replace(/^0/,""))+'" target="_blank" rel="noopener">'+esc(x.mobile)+'</a> <span class="small">(WhatsApp)</span>']);
       kv.push(["Channels",chIcons(x.whatsapp,x.instagram)+' <span class="small">'+(x.whatsapp||x.instagram?[x.whatsapp?"WhatsApp":"",x.instagram?"Instagram":""].filter(Boolean).join(" + "):"Nothing connected yet")+'</span>'],
         ["Bot mode",x.bot_mode==="auto"?"Replies on its own":"Drafts replies for the seller"],
-        ["This month",fmtN(x.orders_this_month||0)+" of "+fmtN(x.order_cap)+" orders"],
+        ["AI messages this month",fmtN(x.messages_this_month||0)+(x.message_cap?" of "+fmtN(x.message_cap):" (no limit)")],
         ["Products",fmtN(x.products)],["All-time orders",fmtN(x.orders_total)],["Last active",esc(ago(x.last_activity))],
         ["Language",x.locale==="ar"?"Arabic":"English"],["Joined",fmtDT(x.created_at)]);
       html+='<div class="d-sec"><dl class="kv">'+kv.map(function(p){return "<dt>"+p[0]+"</dt><dd>"+p[1]+"</dd>"}).join("")+'</dl></div>';

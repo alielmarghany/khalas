@@ -259,21 +259,46 @@ section{padding:104px 0}
 .founding{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;background:linear-gradient(100deg,#EEF0FF,#F7F8FF);border:1px solid #CFD6FA;border-radius:var(--radius);padding:18px 22px;margin-bottom:28px}
 .founding p{font-weight:500;display:flex;align-items:center;gap:12px}
 .founding p b{color:var(--cobalt)}
+.bill{display:flex;justify-content:center;margin-bottom:34px}
+.bill-in{display:inline-flex;gap:4px;background:var(--paper);border:1px solid var(--mist);border-radius:999px;padding:5px}
+.bill button{font:inherit;font-weight:600;font-size:15px;border:0;background:transparent;color:var(--muted);padding:9px 20px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .2s,color .2s}
+.bill button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.bill .save{background:#DFF7E8;color:#0B7A3B;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px}
 .plans{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:stretch}
-.plan{border:1px solid var(--mist);border-radius:22px;padding:28px 24px;display:flex;flex-direction:column;background:var(--paper);transition:transform .25s,box-shadow .25s}
+.plan{border:1px solid var(--mist);border-radius:22px;padding:28px 22px 24px;display:flex;flex-direction:column;background:var(--paper);position:relative;transition:transform .25s,box-shadow .25s}
 .plan:hover{transform:translateY(-4px);box-shadow:0 30px 50px -30px rgba(10,14,31,.35)}
-.plan .pname{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.02em;margin-bottom:4px;direction:ltr;text-align:start}
-.plan .orders{color:var(--muted);font-size:15px;margin-bottom:22px}
-.plan .price{display:flex;align-items:baseline;gap:8px;margin-bottom:6px;flex-wrap:wrap}
-.plan .price b{font-family:var(--display);font-weight:800;font-size:44px;letter-spacing:-.03em;line-height:1.1;direction:ltr}
+.plan .pname{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.02em;margin-bottom:2px;direction:ltr;text-align:start}
+.plan .tag{color:var(--muted);font-size:14px;margin-bottom:14px;min-height:46px}
+.plan .cheap{align-self:flex-start;background:#DFF7E8;color:#0B7A3B;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:14px}
+.plan .cheap.none{visibility:hidden}
+.plan .price{display:flex;align-items:baseline;gap:8px;margin-bottom:2px;flex-wrap:wrap}
+.plan .price b{font-family:var(--display);font-weight:800;font-size:42px;letter-spacing:-.03em;line-height:1.1;direction:ltr}
+.plan .was{min-height:20px;font-size:15px;color:var(--muted);direction:ltr;text-align:start}
 .plan .price span{color:var(--muted);font-size:15px}
-.plan .per{font-size:13px;color:var(--muted);margin-bottom:24px}
-.plan .btn{margin-top:auto;width:100%}
-.plan.hot{background:var(--ink);color:#fff;border-color:var(--ink);position:relative;box-shadow:0 30px 60px -30px rgba(35,64,255,.7);background-image:radial-gradient(80% 60% at 100% 0%,rgba(35,64,255,.55),transparent 70%)}
-.plan.hot .orders,.plan.hot .price span,.plan.hot .per{color:var(--muted-on-dark)}
-.plan .badge{position:absolute;top:-13px;inset-inline-start:24px;background:var(--cobalt);color:#fff;font-size:12.5px;font-weight:600;padding:4px 12px;border-radius:999px}
-.plan.ent .price b{font-size:30px;padding-block:7px}
-.plans-note{margin-top:22px;text-align:center;color:var(--muted);font-size:15px}
+.plan .billed{font-size:13px;color:var(--muted);margin-bottom:16px;min-height:20px}
+.plan .msgs{border-block:1px solid var(--mist);padding:12px 0;margin-bottom:16px}
+.plan .msgs b{display:block;font-size:16px}
+.plan .msgs small{font-size:13px;color:var(--muted)}
+.plan .btn{width:100%;margin-bottom:18px}
+.plan .fhead{font-size:13px;font-weight:600;margin-bottom:8px}
+.plan ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:14px}
+.plan li{display:flex;gap:8px;align-items:flex-start;line-height:1.45}
+.plan li svg{flex:none;margin-top:3px;color:var(--cobalt)}
+.plan li em{font-style:normal;font-size:11.5px;font-weight:600;background:var(--mist);color:var(--muted);padding:1px 7px;border-radius:999px;margin-inline-start:4px;white-space:nowrap}
+.plan.hot{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:0 30px 60px -30px rgba(35,64,255,.7);background-image:radial-gradient(80% 60% at 100% 0%,rgba(35,64,255,.55),transparent 70%)}
+.plan.hot .tag,.plan.hot .price span,.plan.hot .was,.plan.hot .billed,.plan.hot .msgs small{color:var(--muted-on-dark)}
+.plan.hot .msgs{border-color:rgba(255,255,255,.14)}
+.plan.hot li svg{color:#8FA0FF}
+.plan.hot li em{background:rgba(255,255,255,.12);color:var(--muted-on-dark)}
+.plan .badge{position:absolute;top:-13px;inset-inline-start:22px;background:var(--cobalt);color:#fff;font-size:12.5px;font-weight:600;padding:4px 12px;border-radius:999px}
+.ent{margin-top:16px;border:1px solid var(--mist);border-radius:22px;padding:22px 24px;background:var(--paper);display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+.ent .pname{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.02em;direction:ltr}
+.ent p{color:var(--muted);font-size:15px;flex:1 1 280px}
+.ent .btn{flex:none}
+.plans-foot{margin-top:24px;display:grid;gap:6px;text-align:center;color:var(--muted);font-size:14.5px}
+.plans-foot .def{color:var(--ink);font-size:15px}
+.plans-foot small{font-size:12.5px}
+.plan .ltr{direction:ltr;unicode-bidi:isolate}
 
 /* Seats */
 .seats{padding:96px 0}
@@ -338,7 +363,7 @@ html[dir="rtl"] .ltr-in{text-align:right}
 .pw-wrap{position:relative}
 .pw-wrap input{padding-inline-end:64px}
 .pw-wrap button{position:absolute;inset-block:6px;inset-inline-end:6px;border:0;background:var(--paper);border-radius:9px;padding:0 10px;font-size:12.5px;font-weight:600;color:var(--muted)}
-.plans-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.plans-pick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .plans-pick label{position:relative;border:1.5px solid var(--mist);border-radius:14px;padding:10px 12px;cursor:pointer;transition:border-color .2s,background .2s;display:block}
 .plans-pick input{position:absolute;opacity:0;pointer-events:none}
 .plans-pick b{display:block;font-family:var(--display);font-weight:800;font-size:16px;letter-spacing:-.01em}
@@ -353,7 +378,7 @@ html[dir="rtl"] .ltr-in{text-align:right}
 .su-err{color:#D93025;font-weight:600;font-size:14px;line-height:1.5}
 @media (max-width:560px){
   .fgrid{grid-template-columns:1fr}
-  .plans-pick{grid-template-columns:1fr}
+  .plans-pick{grid-template-columns:repeat(2,1fr)}
   .su-body{padding:16px}
   .modal-foot{padding:12px 16px}
   .modal-foot .acts{width:100%}
@@ -376,6 +401,7 @@ html[dir="rtl"] .ltr-in{text-align:right}
   .demo{max-width:560px;margin-inline:auto;width:100%}
   .steps{grid-template-columns:repeat(2,1fr)}
   .plans{grid-template-columns:repeat(2,1fr)}
+  .plan .tag{min-height:0}
   .platforms{justify-content:center}
   .about .wrap{grid-template-columns:1fr;gap:40px}
   .about .sticky{position:static}
@@ -624,45 +650,28 @@ html[dir="rtl"] .ltr-in{text-align:right}
   <div class="wrap">
     <div class="sec-head center">
       <span class="kicker rv" data-i18n="price.kicker">الأسعار</span>
-      <h2 class="rv" data-i18n="price.h">ادفع على قد أوردراتك.</h2>
-      <p class="rv" data-i18n="price.p">باقات شهرية بالجنيه المصري. كل الباقات فيها كل المميزات، الفرق في عدد الأوردرات بس.</p>
+      <h2 class="rv" data-i18n="price.h">ادفع على قد الردود اللي الـ AI بيكتبها.</h2>
+      <p class="rv" data-i18n="price.p">ابدأ مجانًا. كل الباقات فيها كل المميزات. الفرق في عدد الرسايل والقنوات والدعم.</p>
     </div>
     <div class="founding rv">
-      <p><svg width="28" height="28" aria-hidden="true"><use href="#mark"/></svg><span><span data-i18n="price.found1">أماكن المؤسسين:</span> <b data-i18n="price.found2">احجز مكانك مجانًا.</b></span></p>
+      <p><svg width="28" height="28" aria-hidden="true"><use href="#mark"/></svg><span><span data-i18n="price.found1">للمؤسسين:</span> <b data-i18n="price.found2">أول شهر مجانًا وسعرك ثابت لمدة سنة.</b></span></p>
       <button class="btn btn-primary" type="button" data-open-waitlist data-i18n="nav.cta">احجز مكانك</button>
     </div>
-    <div class="plans">
-      <div class="plan rv">
-        <div class="pname">Starter</div>
-        <div class="orders" data-i18n="p1.o">150 أوردر في الشهر</div>
-        <div class="price"><b>599</b><span data-i18n="p.egp">جنيه / شهر</span></div>
-        <div class="per" data-i18n="p1.per">حوالي 4 جنيه للأوردر</div>
-        <button class="btn btn-ghost" type="button" data-open-waitlist data-i18n="nav.cta">احجز مكانك</button>
-      </div>
-      <div class="plan hot rv" style="--d:.06s">
-        <span class="badge" data-i18n="p.hot">الأكثر طلبًا</span>
-        <div class="pname">Growth</div>
-        <div class="orders" data-i18n="p2.o">400 أوردر في الشهر</div>
-        <div class="price"><b>999</b><span data-i18n="p.egp">جنيه / شهر</span></div>
-        <div class="per" data-i18n="p2.per">حوالي 2.5 جنيه للأوردر</div>
-        <button class="btn btn-primary" type="button" data-open-waitlist data-i18n="nav.cta">احجز مكانك</button>
-      </div>
-      <div class="plan rv" style="--d:.12s">
-        <div class="pname">Scale</div>
-        <div class="orders" data-i18n="p3.o">1,000 أوردر في الشهر</div>
-        <div class="price"><b>1,799</b><span data-i18n="p.egp">جنيه / شهر</span></div>
-        <div class="per" data-i18n="p3.per">أقل من 2 جنيه للأوردر</div>
-        <button class="btn btn-ghost" type="button" data-open-waitlist data-i18n="nav.cta">احجز مكانك</button>
-      </div>
-      <div class="plan ent rv" style="--d:.18s">
-        <div class="pname">Enterprise</div>
-        <div class="orders" data-i18n="p4.o">أكتر من 1,000 أوردر</div>
-        <div class="price"><b data-i18n="p4.price" style="font-family:var(--head)">حسب احتياجك</b></div>
-        <div class="per" data-i18n="p4.per">لأكتر من براند أو فريق كبير</div>
-        <button class="btn btn-ghost" type="button" id="bookCall" data-i18n="p4.cta">احجز مكالمة</button>
-      </div>
+    <div class="bill rv"><div class="bill-in" role="group" aria-label="Billing">
+      <button type="button" data-bill="m" aria-pressed="true" data-i18n="bill.m">شهري</button>
+      <button type="button" data-bill="y" aria-pressed="false"><span data-i18n="bill.y">سنوي</span><span class="save" data-i18n="bill.save">وفّر 17%</span></button>
+    </div></div>
+    <div class="plans rv" id="plans"></div>
+    <div class="ent rv">
+      <div class="pname">Enterprise</div>
+      <p data-i18n="ent.p">أكتر من 12,000 رسالة، أكتر من براند، أو فريق كبير؟ عدد رسايل حسب احتياجك، مدير حساب، وربط مخصوص مع أنظمتك.</p>
+      <button class="btn btn-ghost" type="button" id="bookCall" data-i18n="p4.cta">احجز مكالمة</button>
     </div>
-    <p class="plans-note rv" data-i18n="price.note">واتساب وإنستجرام في كل الباقات. الأسعار شهرية ومن غير عقود. تقدر تغيّر باقتك في أي وقت.</p>
+    <div class="plans-foot rv">
+      <p class="def" data-i18n="price.def">الرسالة = رد واحد بيكتبه الـ AI، سواء اتبعت لوحده أو مسودة إنت بعتّها. رسايل العملاء وردودك إنت مجانية، والأوردرات من غير حد.</p>
+      <p data-i18n="price.top">محتاج أكتر؟ زوّد 1,000 رسالة بـ 399 جنيه في أي وقت. من غير عقود، وتقدر تغيّر باقتك أو تلغيها في أي وقت.</p>
+      <small data-i18n="price.cmp">* مقارنة بأسعار المنافسين المعلنة لنفس عدد رسايل الـ AI في الشهر (ديسمبر 2026).</small>
+    </div>
   </div>
 </section>
 
@@ -755,11 +764,12 @@ html[dir="rtl"] .ltr-in{text-align:right}
         <div class="f"><label for="suPw" data-i18n="su.pw">الباسورد</label><div class="pw-wrap"><input id="suPw" name="password" class="ltr-in" type="password" required minlength="8" maxlength="72" autocomplete="new-password"><button type="button" id="suPwShow" data-i18n="su.show">إظهار</button></div><span class="hint" data-i18n="su.pwhint">8 حروف على الأقل. هتدخل بيه على خلّص بعد الموافقة.</span><span class="msg" data-i18n="su.badpw">الباسورد لازم يكون 8 حروف على الأقل</span></div>
         <div class="f wide"><span class="lbl" data-i18n="su.plan">الباقة</span>
           <div class="plans-pick" role="radiogroup">
-            <label><input type="radio" name="plan" value="starter" checked><b>Starter</b><small data-i18n="su.p1">150 أوردر · 599 ج.م/شهر</small></label>
-            <label><input type="radio" name="plan" value="growth"><b>Growth</b><small data-i18n="su.p2">400 أوردر · 999 ج.م/شهر</small></label>
-            <label><input type="radio" name="plan" value="scale"><b>Scale</b><small data-i18n="su.p3">1,000 أوردر · 1,799 ج.م/شهر</small></label>
+            <label><input type="radio" name="plan" value="free" checked><b>Free</b><small data-i18n="su.p0">150 رسالة · مجانًا</small></label>
+            <label><input type="radio" name="plan" value="starter"><b>Starter</b><small data-i18n="su.p1">1,500 رسالة · 999 ج.م/شهر</small></label>
+            <label><input type="radio" name="plan" value="growth"><b>Growth</b><small data-i18n="su.p2">5,000 رسالة · 2,499 ج.م/شهر</small></label>
+            <label><input type="radio" name="plan" value="pro"><b>Pro</b><small data-i18n="su.p3">12,000 رسالة · 3,999 ج.م/شهر</small></label>
           </div>
-          <span class="hint" data-i18n="su.planhint">الحجز مجاني. الاشتراك بيبدأ مع الإطلاق.</span>
+          <span class="hint" data-i18n="su.planhint">الحجز مجاني. تقدر تغيّر باقتك في أي وقت.</span>
         </div>
       </div>
     </div>
@@ -834,15 +844,15 @@ html[dir="rtl"] .ltr-in{text-align:right}
     "t3.w":"The idea","t3.h":"SaaS companies for e-commerce","t3.p":"The agency started building SaaS companies that find e-commerce solutions in Egypt, under Elmarghany Enterprises.",
     "t4.w":"2026","t4.h":"From Wasla to khalas","t4.p":"The product started as Wasla and grew into AI that reads the chat, builds the order and replies to the customer. So it became khalas.",
     "t5.w":"Now","t5.h":"400 founding sellers","t5.p":"We're opening launch to the first 400 sellers. Reserve your free spot and be among the first to finish orders with AI.",
-    "price.kicker":"Pricing","price.h":"Pay for the orders you get.",
-    "price.p":"Monthly plans in Egyptian pounds. Every plan has every feature. The only difference is the number of orders.",
-    "price.found1":"Founding spots:","price.found2":"reserve yours for free.",
-    "p.egp":"EGP / month","p.hot":"Most popular",
-    "p1.o":"150 orders a month","p1.per":"About 4 EGP per order",
-    "p2.o":"400 orders a month","p2.per":"About 2.5 EGP per order",
-    "p3.o":"1,000 orders a month","p3.per":"Under 2 EGP per order",
-    "p4.o":"More than 1,000 orders","p4.price":"Custom","p4.per":"For multiple brands or large teams","p4.cta":"Book a call",
-    "price.note":"WhatsApp and Instagram on every plan. Monthly, no contracts. Change your plan any time.",
+    "price.kicker":"Pricing","price.h":"Pay for the replies the AI writes.",
+    "price.p":"Start free. Every plan has every feature. Plans differ in messages, channels and support.",
+    "price.found1":"Founding sellers:","price.found2":"first month free and your price locked for 12 months.",
+    "bill.m":"Monthly","bill.y":"Yearly","bill.save":"Save 17%",
+    "ent.p":"More than 12,000 messages, several brands or a large team? Custom message volume, an account manager and custom integrations.",
+    "p4.cta":"Book a call",
+    "price.def":"A message = one reply written by the AI, sent automatically or as a draft you send. Customer messages and your own replies are free, and orders are unlimited.",
+    "price.top":"Need more? Add 1,000 messages for 399 EGP any time. No contracts. Change or cancel your plan any time.",
+    "price.cmp":"* Compared with competitors' published prices for the same number of AI messages a month (December 2026).",
     "seats.kicker":"Founding spots","seats.h":"Spots are running out.",
     "seats.p":"Only 400 spots for founding sellers. Every reserved spot is counted here as it happens.",
     "seats.of":"of 400 reserved","seats.left":"spots left",
@@ -851,8 +861,8 @@ html[dir="rtl"] .ltr-in{text-align:right}
     "su.biz":"Business name","su.owner":"Your name","su.act":"Business activity","su.city":"Governorate","su.pick":"Choose",
     "su.mobile":"Mobile number","su.email":"Email","su.ig":"Instagram account","su.optional":"(optional)",
     "su.pw":"Password","su.show":"Show","su.hide":"Hide","su.pwhint":"At least 8 characters. You'll log in to khalas with it once approved.",
-    "su.plan":"Plan","su.p1":"150 orders · 599 EGP/month","su.p2":"400 orders · 999 EGP/month","su.p3":"1,000 orders · 1,799 EGP/month",
-    "su.planhint":"Reserving is free. The subscription starts at launch.",
+    "su.plan":"Plan","su.p0":"150 messages · free","su.p1":"1,500 messages · 999 EGP/mo","su.p2":"5,000 messages · 2,499 EGP/mo","su.p3":"12,000 messages · 3,999 EGP/mo",
+    "su.planhint":"Reserving is free. You can change your plan any time.",
     "su.req":"Required","su.badmobile":"Enter a valid Egyptian number: 11 digits starting with 01","su.bademail":"Enter a valid email",
     "su.badpw":"Password must be at least 8 characters",
     "act.fashion":"Fashion & clothing","act.beauty":"Beauty & skincare","act.acc":"Accessories & bags","act.shoes":"Shoes","act.home":"Home & decor",
@@ -876,6 +886,70 @@ html[dir="rtl"] .ltr-in{text-align:right}
   };
   for(var k in AR_EXTRA) AR[k]=AR_EXTRA[k];
   function T(k){ return (lang==="ar"?AR:EN)[k]||k; }
+
+  /* ================= Pricing ================= */
+  // Prices in EGP. Yearly = 10 months for 12 (17% off).
+  // Competitor price for the same monthly AI messages, from their published plans (Dec 2026):
+  // 1.20 EGP/msg at 1,500, 4,800 EGP for 5,000, 0.48 EGP/msg at 12,000; free tier 100 messages.
+  var PRICE_PLANS=[
+    {id:"free",name:"Free",m:0,y:0,msgs:150,comp:null},
+    {id:"starter",name:"Starter",m:999,y:9990,msgs:1500,comp:1800},
+    {id:"growth",name:"Growth",m:2499,y:24990,msgs:5000,comp:4800,hot:true},
+    {id:"pro",name:"Pro",m:3999,y:39990,msgs:12000,comp:5760}
+  ];
+  var PTXT={
+    ar:{egp:"جنيه / شهر",hot:"الأكثر طلبًا",msgs:"رسالة AI في الشهر",perMsg:"جنيه للرسالة",
+        billedM:"بيتدفع شهريًا",billedY:function(t,sv){return t+" جنيه في السنة · وفّر "+sv;},billedF:"من غير كارت",
+        cheaper:function(n){return "أرخص "+n+"% من المنافسين*";},freeMore:"رسايل مجانية أكتر 50%*",
+        cta:{free:"ابدأ مجانًا",other:"احجز مكانك"},soon:"قريبًا",
+        tag:{free:"جرّب خلّص على متجرك من غير ما تدفع.",starter:"لو لسه بادئ وعندك شات كل يوم.",growth:"لمتجر شغّال ورسايله كتير كل يوم.",pro:"للبراندات الكبيرة وحملات الإعلانات."},
+        head:{free:"فيها:",starter:"كل اللي في Free، وكمان:",growth:"كل اللي في Starter، وكمان:",pro:"كل اللي في Growth، وكمان:"},
+        f:{free:["قناة واحدة: واتساب أو إنستجرام","الأوردر بيتسجّل لوحده من الشات","صفحة الأوردرات والعملاء","المنتجات والأسئلة المتكررة للـ AI","تحويل الشات ليك لما يحتاجك","مستخدم واحد"],
+           starter:["واتساب وإنستجرام مع بعض","رد تلقائي أو مسودات تراجعها","إحصائيات المبيعات والأوردرات","2 أعضاء فريق|s","دعم على واتساب"],
+           growth:["3 أعضاء فريق|s","زوّد 1,000 رسالة بـ 399 جنيه","دعم أسرع بأولوية"],
+           pro:["5 أعضاء فريق|s","بنجهّز منتجاتك وأسئلتك معاك","أسرع دعم، ومدير حساب","أول ناس تجرّب المميزات الجديدة"]}},
+    en:{egp:"EGP / month",hot:"Most popular",msgs:"AI messages a month",perMsg:"EGP per message",
+        billedM:"Billed monthly",billedY:function(t,sv){return t+" EGP billed yearly · save "+sv;},billedF:"No card needed",
+        cheaper:function(n){return n+"% cheaper than competitors*";},freeMore:"50% more free messages*",
+        cta:{free:"Start free",other:"Reserve your spot"},soon:"soon",
+        tag:{free:"Try khalas on your store without paying.",starter:"For new stores with daily chats.",growth:"For busy stores with lots of chats every day.",pro:"For big brands and ad campaigns."},
+        head:{free:"Includes:",starter:"Everything in Free, plus:",growth:"Everything in Starter, plus:",pro:"Everything in Growth, plus:"},
+        f:{free:["1 channel: WhatsApp or Instagram","Orders captured from the chat automatically","Orders and customers dashboard","Products and FAQs for the AI","Hands the chat to you when needed","1 user"],
+           starter:["WhatsApp and Instagram together","Auto-reply or drafts you review","Sales and orders analytics","2 team members|s","Support on WhatsApp"],
+           growth:["3 team members|s","Add 1,000 messages for 399 EGP","Priority support"],
+           pro:["5 team members|s","We set up your products and FAQs with you","Fastest support and an account manager","Early access to new features"]}}
+  };
+  var billing="m";
+  function fmt(n){ return n.toLocaleString("en-US"); }
+  function renderPlans(){
+    var L=PTXT[lang]||PTXT.ar, host=$("#plans"); if(!host) return;
+    host.innerHTML=PRICE_PLANS.map(function(p){
+      var yearly=billing==="y"&&p.m>0, monthly=yearly?Math.round(p.y/12):p.m;
+      var per=(monthly/p.msgs).toFixed(2);
+      var badge = p.comp ? L.cheaper(Math.floor((1-monthly/p.comp)*100)) : L.freeMore;
+      var price = '<b>'+fmt(monthly)+'</b><span>'+L.egp+'</span>';
+      var billed = p.m===0 ? L.billedF : yearly ? L.billedY(fmt(p.y),fmt(p.m*12-p.y)) : L.billedM;
+      var feats=L.f[p.id].map(function(t){ var soon=t.slice(-2)==="|s"; if(soon) t=t.slice(0,-2);
+        return '<li><svg width="14" height="14" aria-hidden="true"><use href="#tick"/></svg><span>'+t+(soon?'<em>'+L.soon+'</em>':'')+'</span></li>'; }).join("");
+      return '<div class="plan'+(p.hot?' hot':'')+'">'+(p.hot?'<span class="badge">'+L.hot+'</span>':'')+
+        '<div class="pname">'+p.name+'</div><div class="tag">'+L.tag[p.id]+'</div>'+
+        '<span class="cheap">'+badge+'</span>'+
+        '<div class="was">'+(yearly?'<s>'+fmt(p.m)+'</s>':'')+'</div><div class="price">'+price+'</div><div class="billed">'+billed+'</div>'+
+        '<div class="msgs"><b><span class="ltr">'+fmt(p.msgs)+'</span> '+L.msgs+'</b><small>'+(p.m===0?'&nbsp;':'<span class="ltr">'+per+'</span> '+L.perMsg)+'</small></div>'+
+        '<button class="btn '+(p.hot?'btn-primary':'btn-ghost')+'" type="button" data-plan-cta="'+p.id+'">'+(p.id==="free"?L.cta.free:L.cta.other)+'</button>'+
+        '<div class="fhead">'+L.head[p.id]+'</div><ul>'+feats+'</ul></div>';
+    }).join("");
+  }
+  $$("[data-bill]").forEach(function(b){ b.addEventListener("click",function(){
+    billing=b.getAttribute("data-bill");
+    $$("[data-bill]").forEach(function(x){ x.setAttribute("aria-pressed", String(x===b)); });
+    renderPlans();
+  }); });
+  $("#plans").addEventListener("click",function(e){
+    var b=e.target.closest("[data-plan-cta]"); if(!b) return;
+    openWaitlist();
+    var r=$('.plans-pick input[value="'+b.getAttribute("data-plan-cta")+'"]'); if(r){ r.checked=true; syncPlans(); }
+  });
 
   // The demo alternates: a WhatsApp chat, then an Instagram DM, then back.
   var DEMO = {
@@ -940,6 +1014,7 @@ html[dir="rtl"] .ltr-in{text-align:right}
     $("#demo").setAttribute("aria-label", l==="ar" ? "ديمو: رسالة واتساب أو إنستجرام بتتحول لأوردر" : "Demo: a WhatsApp or Instagram message becoming an order");
     try{ localStorage.setItem("khalas-lang",l); }catch(e){}
     renderSeats(false);
+    renderPlans();
     startDemo();
   }
   $$(".js-lang").forEach(function(b){ b.addEventListener("click",function(){ applyLang(lang==="ar"?"en":"ar"); }); });
