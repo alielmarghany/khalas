@@ -7,3 +7,4 @@ projects/*/out/mix-tmp.wav
 projects/*/out/mix-raw.wav
 projects/*/out/stills/
 workspace/check-report.txt
+__pycache__/
