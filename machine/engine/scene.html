@@ -33,7 +33,7 @@ body.cobalt .scrap{background:var(--cobalt);color:#fff;border-radius:22px}
 .stat{font-size:220px;line-height:1;font-weight:900;color:var(--tick)}
 body.paper .stat{color:var(--cobalt)}
 .list{display:flex;flex-direction:column;gap:26px;align-items:stretch;width:100%}
-.li{display:flex;align-items:center;gap:26px;font-size:56px;font-weight:800;padding:26px 34px;border-radius:24px;text-align:right}
+.li{display:flex;align-items:center;gap:26px;font-size:56px;font-weight:800;padding:26px 34px;border-radius:24px;text-align:start}
 body.cobalt .li{background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.12)}
 body.paper .li{background:#fff;box-shadow:0 8px 20px rgba(10,14,31,.12)}
 .li .dot{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:36px;background:var(--tick);color:var(--ink)}
@@ -50,8 +50,8 @@ body.paper .phone{border-color:#fff}
 .phone .feed{position:absolute;top:130px;left:0;right:0;bottom:0;padding:30px 26px;display:flex;flex-direction:column;justify-content:flex-end;gap:20px;
   background:#0B141A radial-gradient(circle at 20% 20%,rgba(255,255,255,.025) 0 2px,transparent 3px) 0 0/40px 40px}
 .b{max-width:80%;font-size:40px;line-height:1.4;font-weight:600;padding:18px 26px 22px;border-radius:26px;color:#E9EDEF;position:relative;transform-origin:bottom right}
-.b.in{align-self:flex-start;background:#202C33;border-top-right-radius:6px}
-.b.out{align-self:flex-end;background:#005C4B;border-top-left-radius:6px;transform-origin:bottom left}
+.b.in{align-self:flex-start;background:#202C33;border-start-start-radius:6px}
+.b.out{align-self:flex-end;background:#005C4B;border-start-end-radius:6px;transform-origin:bottom left}
 .b .who{display:block;font-size:24px;font-weight:800;color:var(--tick);margin-bottom:4px}
 .order{align-self:stretch;background:#fff;color:var(--ink);border-radius:30px;padding:28px 32px;box-shadow:0 0 0 4px var(--cobalt);font-size:36px;line-height:1.5}
 .order .hd{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:38px;margin-bottom:12px}
@@ -72,6 +72,7 @@ body.with-phone #cap{top:1345px;height:140px}
 #wm img{width:58px;height:58px;border-radius:14px}
 #prog{position:absolute;left:0;bottom:0;height:10px;background:var(--tick)}
 body.cover #cap,body.cover #prog{display:none}
+body.with-phone #wm{display:none}
 </style>
 </head>
 <body class="cobalt">

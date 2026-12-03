@@ -1,0 +1,38 @@
+{
+  "slug": "auto-reply-3-things-en",
+  "title": "3 things your auto-reply needs (English)",
+  "lang": "en",
+  "style": "paper",
+  "voice": {"provider": "elevenlabs", "voice_id": "TX3LPaxmHKxFdv7VOQHJ", "speed": 1.0, "stability": 0.4, "style": 0.35},
+  "chat_name": "Mona",
+  "music": "music.mp3",
+  "music_level": 0.6,
+  "music_duck": 0.5,
+  "beats": [
+    {"say": "This reply is losing you orders, and you don't even notice.",
+     "show": {"type": "title", "text": "This reply is losing you **orders**", "scrap": true, "sub": "“Hi there 👋” and nothing else"}},
+    {"say": "She asked for the price, got a hello, and bought from another page.",
+     "show": {"type": "chat", "messages": [{"from": "customer", "text": "How much?"}, {"from": "seller", "text": "Hi there 👋"}, {"from": "customer", "text": "Never mind, thanks"}]}},
+    {"say": "Save this. The right reply has three things.",
+     "show": {"type": "stat", "big": "3", "text": "things your **reply** needs"}},
+    {"say": "One: the price, right away, before they have to ask again.",
+     "show": {"type": "title", "text": "The **price**, right away", "scrap": true, "sub": "No. 1"}},
+    {"say": "Two: the sizes and colors you have in stock.",
+     "show": {"type": "title", "text": "**Sizes** and colors", "scrap": true, "alt": true, "sub": "No. 2"}},
+    {"say": "Three: ask for the size and the address in the same message.",
+     "show": {"type": "title", "text": "Ask for **size and address** together", "scrap": true, "sub": "No. 3"}},
+    {"say": "Khalas replies like this on its own, and asks for anything missing.",
+     "show": {"type": "chat", "messages": [{"from": "customer", "text": "How much?"}, {"from": "khalas", "text": "It's 350 EGP 👌 We have S, M and L in black and beige. Send me your size and address."}]}},
+    {"say": "Comment khalas, and I'll send you the link to reserve your spot.",
+     "show": {"type": "cta", "text": "Comment below", "keyword": "KHALAS", "sub": "Only 400 founder spots"}}
+  ],
+  "caption": "Comment “KHALAS” and I'll DM you the link to reserve your spot 👇\n\nSave this. A good auto-reply has 3 things:\n1. The price, right away\n2. The sizes and colors you have\n3. Ask for the size and address in the same message\n\nKhalas replies to your customers on WhatsApp and Instagram and asks for anything missing before the order is saved.",
+  "hashtags": ["#khalas", "#ecommerce", "#smallbusiness", "#whatsappbusiness", "#onlineseller"],
+  "comment_automation": {
+    "keyword": "KHALAS",
+    "public_replies": ["Sent you the link in DMs 📩", "Check your DMs, the link is there 👌", "Done! The link is in your messages"],
+    "dm": "Hi! 👋 Here's the link to reserve your spot on Khalas. Khalas replies to your customers and asks for missing details on its own. Only 400 founder spots, 99 EGP to reserve, and the subscription starts at launch.",
+    "button": "Reserve my spot",
+    "link": "https://khalas-app.vercel.app"
+  }
+}

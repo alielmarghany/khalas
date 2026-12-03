@@ -3,6 +3,14 @@
 (function () {
   const S = window.SPEC, TL = window.TL;
   document.body.className = S.style === 'paper' ? 'paper' : 'cobalt';
+  // Language: Arabic (right to left, default) or English (left to right)
+  const EN = S.lang === 'en';
+  const L = EN ? { ai: '✦ khalas AI', order: 'New order', total: 'Total', demo: 'Demo data', comment: 'Comment below', brand: 'khalas', logo: 'assets/logo-en.png' }
+               : { ai: '✦ خلّص AI', order: 'أوردر جديد', total: 'الإجمالي', demo: 'بيانات تجريبية', comment: 'اكتب في الكومنتات', brand: 'خلّص', logo: 'assets/logo-ar.png' };
+  document.documentElement.lang = EN ? 'en' : 'ar';
+  document.documentElement.dir = EN ? 'ltr' : 'rtl';
+  document.querySelector('#wm span').textContent = L.brand;
+  document.querySelector('#wm img').src = L.logo;
   const scene = document.getElementById('scene');
   const cap = document.getElementById('cap');
   const prog = document.getElementById('prog');
@@ -37,13 +45,13 @@
           const t0 = b.t0 + (b.t1 - b.t0) * (j / msgs.length) * 0.8;
           if (t < t0) return;
           const out = m.from !== 'customer'; // 'khalas' (labelled) or 'seller' (a plain reply)
-          items.push(`<div class="b ${out ? 'out' : 'in'}" style="${pop(t, t0)}">${m.from === 'khalas' ? '<span class="who">✦ خلّص AI</span>' : ''}${rich(m.text)}</div>`);
+          items.push(`<div class="b ${out ? 'out' : 'in'}" style="${pop(t, t0)}">${m.from === 'khalas' ? `<span class="who">${L.ai}</span>` : ''}${rich(m.text)}</div>`);
         });
       } else {
         const rows = (s.items || []).map(r => `<div class="row"><span>${esc(r[0])}</span><span>${esc(r[1])}</span></div>`).join('');
         items.push(`<div class="order" style="${pop(t, b.t0, 0.45)}">
-          <div class="hd"><span>${esc(s.title || 'أوردر جديد')}</span><span class="id">${esc(s.id || '#KHL-1043')}</span></div>
-          ${rows}<div class="tot"><span>الإجمالي</span><span>${esc(s.total || '')}</span></div>
+          <div class="hd"><span>${esc(s.title || L.order)}</span><span class="id">${esc(s.id || '#KHL-1043')}</span></div>
+          ${rows}<div class="tot"><span>${L.total}</span><span>${esc(s.total || '')}</span></div>
           ${s.tag ? `<span class="tag">${esc(s.tag)}</span>` : ''}</div>`);
       }
     }
@@ -53,7 +61,7 @@
     return `<div class="phone" style="opacity:${p};transform:translateY(${(1 - p) * 120}px)">
       <div class="bar"><div class="av">${esc(nm.slice(0, 1))}</div><div><div class="nm">${esc(nm)}</div><div class="st">${esc(st)}</div></div></div>
       <div class="feed">${items.join('')}</div></div>
-      <div class="demo" data-txt>بيانات تجريبية</div>`;
+      <div class="demo" data-txt>${L.demo}</div>`;
   }
 
   function cardHTML(t, b) {
@@ -76,8 +84,8 @@
         break;
       }
       case 'cta':
-        inner = `<img class="logo" src="assets/logo-ar.png" style="${pop(t, t0)}">
-                 <div class="mid" style="${enter(t, t0 + 0.1)}">${rich(s.text || 'اكتب في الكومنتات')}</div>
+        inner = `<img class="logo" src="${L.logo}" style="${pop(t, t0)}">
+                 <div class="mid" style="${enter(t, t0 + 0.1)}">${rich(s.text || L.comment)}</div>
                  ${s.keyword ? `<div class="cta-key" style="${pop(t, t0 + 0.3, 0.4)}">${esc(s.keyword)}</div>` : ''}
                  ${s.sub ? `<div class="small" style="${enter(t, t0 + 0.5)}">${rich(s.sub)}</div>` : ''}`;
         break;

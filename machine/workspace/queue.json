@@ -1,5 +1,5 @@
 {
-  "next_id": 3,
+  "next_id": 4,
   "items": [
     {
       "id": 1,
@@ -15,6 +15,14 @@
       "title": "3 حاجات لازم تكون في الأوتو ريبلاي",
       "status": "ready",
       "built": "2026-12-03 10:49",
+      "posted": {}
+    },
+    {
+      "id": 3,
+      "project": "machine/projects/auto-reply-3-things-en",
+      "title": "3 things your auto-reply needs (English)",
+      "status": "ready",
+      "built": "2026-12-03 10:53",
       "posted": {}
     }
   ]

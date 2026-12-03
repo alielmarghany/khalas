@@ -38,7 +38,8 @@ function serve() {
   page.on('pageerror', e => { console.error('PAGE ERROR', e.message); process.exitCode = 1; });
   await page.goto(`http://127.0.0.1:${srv.address().port}/scene.html`);
   await page.evaluate(() => window.sceneReady);
-  if (!await page.evaluate(() => document.fonts.check('900 80px Cairo', 'خلّص'))) throw new Error('Cairo font did not load');
+  await page.evaluate(() => Promise.all([document.fonts.load('900 80px Cairo', 'خلّص'), document.fonts.load('900 80px Cairo', 'khalas')]));
+  if (!await page.evaluate(() => document.fonts.check('900 80px Cairo', 'خلّص khalas'))) throw new Error('Cairo font did not load');
   const shot = async t => { await page.evaluate(t => window.setTime(t), t); return page.screenshot({ type: 'png' }); };
 
   if (opt('--safe')) {
