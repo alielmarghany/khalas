@@ -36,9 +36,16 @@
       "id": 4,
       "project": "machine/projects/best-ai-tool",
       "title": "أحسن أداة AI لسيلرز واتساب",
-      "status": "approved",
+      "status": "posted",
       "built": "2026-12-03 10:59",
-      "posted": {}
+      "posted": {
+        "instagram": {
+          "id": "18131556395485494",
+          "link": "https://www.instagram.com/reel/Dgf14hjhUow/",
+          "date": "2026-12-03",
+          "trial": false
+        }
+      }
     }
   ]
 }
