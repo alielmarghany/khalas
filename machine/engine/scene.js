@@ -36,8 +36,8 @@
         msgs.forEach((m, j) => {
           const t0 = b.t0 + (b.t1 - b.t0) * (j / msgs.length) * 0.8;
           if (t < t0) return;
-          const out = m.from === 'khalas';
-          items.push(`<div class="b ${out ? 'out' : 'in'}" style="${pop(t, t0)}">${out ? '<span class="who">✦ خلّص AI</span>' : ''}${rich(m.text)}</div>`);
+          const out = m.from !== 'customer'; // 'khalas' (labelled) or 'seller' (a plain reply)
+          items.push(`<div class="b ${out ? 'out' : 'in'}" style="${pop(t, t0)}">${m.from === 'khalas' ? '<span class="who">✦ خلّص AI</span>' : ''}${rich(m.text)}</div>`);
         });
       } else {
         const rows = (s.items || []).map(r => `<div class="row"><span>${esc(r[0])}</span><span>${esc(r[1])}</span></div>`).join('');

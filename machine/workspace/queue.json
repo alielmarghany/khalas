@@ -1,5 +1,5 @@
 {
-  "next_id": 2,
+  "next_id": 3,
   "items": [
     {
       "id": 1,
@@ -7,6 +7,14 @@
       "title": "الأوردر اللي بيقع في الشات",
       "status": "ready",
       "built": "2026-12-02 18:37",
+      "posted": {}
+    },
+    {
+      "id": 2,
+      "project": "machine/projects/auto-reply-3-things",
+      "title": "3 حاجات لازم تكون في الأوتو ريبلاي",
+      "status": "ready",
+      "built": "2026-12-03 10:31",
       "posted": {}
     }
   ]
