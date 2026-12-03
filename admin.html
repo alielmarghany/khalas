@@ -169,14 +169,14 @@ dl.kv a:hover{text-decoration:underline}
 
   <main>
     <h2>Founding sign-ups</h2>
-    <p class="sub">Check each InstaPay screenshot, then approve to create the seller's khalas login.</p>
+    <p class="sub">Reserving a spot is free. Approve a sign-up to create the seller's khalas login.</p>
 
     <div class="stats">
       <div class="stat hl"><span>Pending review</span><b id="stPending">0</b></div>
       <div class="stat"><span>Approved</span><b id="stApproved">0</b></div>
       <div class="stat"><span>Rejected</span><b id="stRejected">0</b></div>
       <div class="stat"><span>All sign-ups</span><b id="stAll">0</b></div>
-      <div class="stat"><span>Approved payments</span><b id="stMoney">0 EGP</b></div>
+      <div class="stat"><span>Last 7 days</span><b id="stWeek">0</b></div>
     </div>
 
     <div class="bar">
@@ -194,7 +194,7 @@ dl.kv a:hover{text-decoration:underline}
       <table>
         <thead><tr>
           <th>Business</th><th class="hide-s">Contact</th><th class="hide-m">Activity</th><th class="hide-m">Plan</th>
-          <th class="hide-s">Paid from</th><th class="hide-m">Submitted</th><th>Status</th>
+          <th class="hide-s">Instagram</th><th class="hide-m">Submitted</th><th>Status</th>
         </tr></thead>
         <tbody id="rows"></tbody>
       </table>
@@ -212,7 +212,7 @@ dl.kv a:hover{text-decoration:underline}
   </div>
   <div class="d-body">
     <dl class="kv" id="dKv"></dl>
-    <div class="proof">
+    <div class="proof hidden" id="dProofBox">
       <div class="ph"><span>InstaPay screenshot</span><a id="dProofOpen" href="#" target="_blank" rel="noopener">Open full size</a></div>
       <div id="dProof"></div>
     </div>
@@ -286,14 +286,14 @@ dl.kv a:hover{text-decoration:underline}
   $("#refresh").addEventListener("click",load);
 
   function counts(){
-    var c={pending:0,approved:0,rejected:0,all:all.length,money:0};
-    all.forEach(function(x){ c[x.status]++; if(x.status==="approved") c.money+=Number(x.amount)||0; });
+    var c={pending:0,approved:0,rejected:0,all:all.length,week:0}, wk=Date.now()-7*864e5;
+    all.forEach(function(x){ c[x.status]++; if(new Date(x.created_at).getTime()>=wk) c.week++; });
     return c;
   }
   function render(){
     var c=counts();
     $("#stPending").textContent=c.pending; $("#stApproved").textContent=c.approved; $("#stRejected").textContent=c.rejected;
-    $("#stAll").textContent=c.all; $("#stMoney").textContent=c.money.toLocaleString("en")+" EGP";
+    $("#stAll").textContent=c.all; $("#stWeek").textContent=c.week;
     $("#nPending").textContent=c.pending; $("#nApproved").textContent=c.approved; $("#nRejected").textContent=c.rejected; $("#nAll").textContent=c.all;
     document.title=(c.pending?"("+c.pending+") ":"")+"khalas admin";
     var q=query.toLowerCase();
@@ -308,7 +308,7 @@ dl.kv a:hover{text-decoration:underline}
         '<td class="hide-s"><div>'+esc(x.mobile)+'</div><div class="small">'+esc(x.email)+'</div></td>'+
         '<td class="hide-m"><div>'+esc(x.activity)+'</div><div class="small">'+esc(x.city)+'</div></td>'+
         '<td class="hide-m"><span class="plan">'+esc(x.plan)+'</span></td>'+
-        '<td class="hide-s">'+esc(x.instapay_from)+'</td>'+
+        '<td class="hide-s">'+esc(x.instagram||"—")+'</td>'+
         '<td class="hide-m small">'+fmt(x.created_at)+'</td>'+
         '<td><span class="pill '+esc(x.status)+'">'+esc(x.status[0].toUpperCase()+x.status.slice(1))+'</span></td></tr>';
     }).join("");
@@ -340,12 +340,12 @@ dl.kv a:hover{text-decoration:underline}
       ["Activity",esc(x.activity)],
       ["Governorate",esc(x.city||"—")],
       ["Plan chosen",'<span class="plan">'+esc(x.plan)+'</span>'],
-      ["Paid from",esc(x.instapay_from)],
-      ["Amount",esc(x.amount)+" EGP"],
       ["Language",x.lang==="ar"?"Arabic":"English"],
       ["Submitted",fmt(x.created_at)],
       ["Reference",esc(x.id.slice(0,8).toUpperCase())]
     ];
+    // Only sign-ups from before reserving became free have payment details.
+    if(x.proof_path) kv.splice(7,0,["Paid from",esc(x.instapay_from)],["Amount",esc(x.amount)+" EGP"]);
     $("#dKv").innerHTML=kv.map(function(p){return "<dt>"+p[0]+"</dt><dd>"+p[1]+"</dd>"}).join("");
     $("#dPlan").value=x.plan;
     $("#dNote").value="";
@@ -363,6 +363,8 @@ dl.kv a:hover{text-decoration:underline}
     $$("#rows tr").forEach(function(tr){ tr.classList.toggle("sel",tr.getAttribute("data-id")===x.id); });
   }
   function loadProof(x){
+    $("#dProofBox").classList.toggle("hidden",!x.proof_path);
+    if(!x.proof_path) return;
     var box=$("#dProof"); box.innerHTML='<div class="none">Loading screenshot…</div>'; $("#dProofOpen").classList.add("hidden");
     sb.storage.from(BUCKET).createSignedUrl(x.proof_path,600).then(function(r){
       if(current!==x) return;
