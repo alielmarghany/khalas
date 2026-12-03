@@ -1,9 +1,9 @@
 {
   "slug": "auto-reply-3-things",
-  "duration": 34.266666666666666,
+  "duration": 27.166666666666668,
   "lufs": -14.0,
-  "voice": "elevenlabs",
+  "voice": "recording",
   "safe_zone": "ok",
-  "built": "2026-12-03 10:31",
-  "seconds_to_build": 109
+  "built": "2026-12-03 10:43",
+  "seconds_to_build": 90
 }

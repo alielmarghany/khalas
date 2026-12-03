@@ -3,9 +3,9 @@
   "title": "3 حاجات لازم تكون في الأوتو ريبلاي",
   "style": "paper",
   "voice": {
-    "provider": "elevenlabs",
-    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
-    "speed": 1.05
+    "provider": "recording",
+    "file": "voice-edit.wav",
+    "source": "raw-voice.m4a (takes: line 1 second take, line 7 second take)"
   },
   "chat_name": "منة",
   "beats": [
@@ -56,10 +56,10 @@
       }
     },
     {
-      "say": "تانياً، المقاسات والألوان المتاحة.",
+      "say": "تانياً، المقاس والألوان المتاحة.",
       "show": {
         "type": "title",
-        "text": "**المقاسات** والألوان",
+        "text": "**المقاس** والألوان",
         "scrap": true,
         "alt": true,
         "sub": "رقم 2"
@@ -75,7 +75,7 @@
       }
     },
     {
-      "say": "وخلّص بيرد كده لوحده، وبيسأل عن أي حاجة ناقصة.",
+      "say": "وخلّص بيرد لوحده، وبيسأل عن أي حاجة ناقصة.",
       "show": {
         "type": "chat",
         "messages": [

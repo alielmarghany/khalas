@@ -8,3 +8,5 @@ projects/*/out/mix-raw.wav
 projects/*/out/stills/
 workspace/check-report.txt
 __pycache__/
+projects/*/raw-*
+projects/*/voice-edit.wav
