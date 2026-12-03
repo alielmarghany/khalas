@@ -176,7 +176,7 @@ td .small,.small{font-size:12.5px;color:var(--muted)}
 .plan{font-family:var(--display);font-weight:700;text-transform:capitalize}
 .ch{display:inline-flex;gap:4px;align-items:center}
 .ch i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;font-style:normal;font-size:11px;font-weight:700;color:#fff}
-.ch .wa{background:#25D366}.ch .ig{background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)}.ch .ts{background:var(--muted-2)}.ch .no{background:var(--mist);color:var(--muted)}
+.ch .wa{background:#25D366}.ch .ig{background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)}.ch .ms{background:linear-gradient(45deg,#0866FF,#A033FF)}.ch .ts{background:var(--muted-2)}.ch .no{background:var(--mist);color:var(--muted)}
 .usage{width:110px}
 .usage .track{height:6px;border-radius:999px;background:var(--paper);overflow:hidden;margin-top:3px}
 .usage .fill{height:100%;background:var(--cobalt);border-radius:999px}
@@ -486,7 +486,7 @@ dl.kv a:hover{text-decoration:underline}
   function chIcons(wa,ig){
     return '<span class="ch">'+(wa?'<i class="wa" title="WhatsApp connected">WA</i>':'')+(ig?'<i class="ig" title="Instagram connected">IG</i>':'')+(!wa&&!ig?'<i class="no" title="No channel connected">—</i>':'')+'</span>';
   }
-  function chIcon(c){ return c==="whatsapp"?'<span class="ch"><i class="wa">WA</i></span> ':c==="instagram"?'<span class="ch"><i class="ig">IG</i></span> ':c==="test"?'<span class="ch"><i class="ts">T</i></span> ':''; }
+  function chIcon(c){ return c==="whatsapp"?'<span class="ch"><i class="wa">WA</i></span> ':c==="instagram"?'<span class="ch"><i class="ig">IG</i></span> ':c==="messenger"?'<span class="ch"><i class="ms">FB</i></span> ':c==="test"?'<span class="ch"><i class="ts">T</i></span> ':''; }
   function delta(cur,prev){
     cur=Number(cur)||0; prev=Number(prev)||0;
     if(!prev && !cur) return '<span class="d">No change</span>';
@@ -649,7 +649,7 @@ dl.kv a:hover{text-decoration:underline}
     var todo=[
       {n:k.pending_signups, href:"#/signups", icon:"i-signup", t:k.pending_signups+" sign-up"+(k.pending_signups==1?"":"s")+" to review", s:"Approve to create their login", ok:"No sign-ups waiting"},
       {n:k.needs_human, href:"#/sellers", icon:"i-chat", t:k.needs_human+" chat"+(k.needs_human==1?"":"s")+" need a human", s:"The bot handed these to the seller", ok:"No chats waiting for a human"},
-      {n:unconnected, href:"#/sellers", icon:"i-plug", t:unconnected+" seller"+(unconnected==1?"":"s")+" not connected", s:"No WhatsApp or Instagram yet", ok:"Every seller is connected"}
+      {n:unconnected, href:"#/sellers", icon:"i-plug", t:unconnected+" seller"+(unconnected==1?"":"s")+" not connected", s:"No WhatsApp, Instagram or Messenger yet", ok:"Every seller is connected"}
     ];
     $("#todo").innerHTML=todo.map(function(t){
       return '<a class="card '+(t.n?"warn":"clear")+'" href="'+t.href+'"><span class="dot"><svg class="ico"><use href="#'+(t.n?t.icon:"i-check")+'"/></svg></span><span><b>'+esc(t.n?t.t:t.ok)+'</b><small>'+esc(t.n?t.s:"All clear")+'</small></span></a>';
