@@ -108,6 +108,11 @@
       `<span class="w ${c0 + k === cur && t >= w.t0 ? 'on' : ''}" data-txt>${esc(w.w)}</span>`).join('');
   }
 
+  if (S.pinned) {  // visible from frame 0, so the claim works with the sound off
+    document.body.classList.add('pinned');
+    document.getElementById('pin').innerHTML = `<div class="box" data-txt>${rich(S.pinned)}</div>`;
+  }
+
   window.setTime = function (t) {
     let bi = 0;
     beats.forEach((b, i) => { if (b.t0 <= t) bi = i; });
@@ -123,7 +128,7 @@
   // Text boxes outside the safe area (Instagram UI covers the top and bottom).
   window.safeZoneIssues = function (top, bottom) {
     const out = [];
-    document.querySelectorAll('#scene *, #cap .w').forEach(el => {
+    document.querySelectorAll('#scene *, #cap .w, #pin .box').forEach(el => {
       if (!el.childElementCount && el.textContent.trim()) {
         const r = el.getBoundingClientRect();
         const ph = el.closest('.phone');

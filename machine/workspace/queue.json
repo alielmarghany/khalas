@@ -1,5 +1,5 @@
 {
-  "next_id": 4,
+  "next_id": 5,
   "items": [
     {
       "id": 1,
@@ -31,6 +31,14 @@
           "trial": false
         }
       }
+    },
+    {
+      "id": 4,
+      "project": "machine/projects/best-ai-tool",
+      "title": "أحسن أداة AI لسيلرز واتساب",
+      "status": "ready",
+      "built": "2026-12-03 10:59",
+      "posted": {}
     }
   ]
 }

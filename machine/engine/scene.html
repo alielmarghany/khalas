@@ -47,7 +47,7 @@ body.paper .phone{border-color:#fff}
 .phone .av{width:76px;height:76px;border-radius:50%;background:var(--cobalt);display:grid;place-items:center;font-size:40px;font-weight:900;color:#fff}
 .phone .nm{font-size:38px;font-weight:800;line-height:1.1}
 .phone .st{font-size:26px;font-weight:500;color:#8696A0}
-.phone .feed{position:absolute;top:130px;left:0;right:0;bottom:0;padding:30px 26px;display:flex;flex-direction:column;justify-content:flex-end;gap:20px;
+.phone .feed{position:absolute;top:130px;left:0;right:0;bottom:0;overflow:hidden;padding:30px 26px;display:flex;flex-direction:column;justify-content:flex-end;gap:20px;
   background:#0B141A radial-gradient(circle at 20% 20%,rgba(255,255,255,.025) 0 2px,transparent 3px) 0 0/40px 40px}
 .b{max-width:80%;font-size:40px;line-height:1.4;font-weight:600;padding:18px 26px 22px;border-radius:26px;color:#E9EDEF;position:relative;transform-origin:bottom right}
 .b.in{align-self:flex-start;background:#202C33;border-start-start-radius:6px}
@@ -73,6 +73,21 @@ body.with-phone #cap{top:1345px;height:140px}
 #prog{position:absolute;left:0;bottom:0;height:10px;background:var(--tick)}
 body.cover #cap,body.cover #prog{display:none}
 body.with-phone #wm{display:none}
+/* pinned headline box, on screen for the whole reel ("The best AI tool for ...") */
+#pin{position:absolute;left:80px;right:80px;top:272px;display:flex;justify-content:center}
+#pin .box{background:#000;color:#fff;font-size:64px;line-height:1.32;font-weight:800;padding:20px 40px 30px;text-align:center}
+#pin .hl{color:var(--tick)}
+body.cobalt #pin .box{background:#fff;color:var(--ink)}
+body.cobalt #pin .hl{color:var(--cobalt)}
+body.pinned .card{top:560px}
+body.pinned .phone{top:520px;height:780px}
+body.pinned #wm{display:none}
+body.pinned .list{gap:16px}
+body.pinned .li{padding:14px 30px;font-size:48px}
+body.pinned .card{gap:24px}
+body.pinned .card .logo{display:none}
+#pin .box{text-wrap:balance}
+
 </style>
 </head>
 <body class="cobalt">
@@ -80,6 +95,7 @@ body.with-phone #wm{display:none}
   <div id="bg" class="layer"></div>
   <div id="scene" class="layer"></div>
   <div id="wm"><img src="assets/logo-ar.png" alt=""><span>خلّص</span></div>
+  <div id="pin"></div>
   <div id="cap"></div>
   <div id="prog"></div>
 </div>
