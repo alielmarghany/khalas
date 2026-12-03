@@ -21,9 +21,16 @@
       "id": 3,
       "project": "machine/projects/auto-reply-3-things-en",
       "title": "3 things your auto-reply needs (English)",
-      "status": "ready",
+      "status": "posted",
       "built": "2026-12-03 10:53",
-      "posted": {}
+      "posted": {
+        "instagram": {
+          "id": "18439949626178346",
+          "link": "https://www.instagram.com/reel/Dge9nEJBC0p/",
+          "date": "2026-12-03",
+          "trial": false
+        }
+      }
     }
   ]
 }
